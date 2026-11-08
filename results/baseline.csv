@@ -1,0 +1,7 @@
+system,backend,ndcg@10,recall@100,mrr@10,seconds
+bm25,bm25s,0.6762,0.9127,0.6413,1
+contriever,sentence-transformers,0.5714,0.8966,0.5319,65
+e5-base-v2,sentence-transformers,0.7194,0.9627,0.684,58
+bge-small,sentence-transformers,0.7127,0.9417,0.6822,17
+bge-base,sentence-transformers,0.7404,0.9667,0.7034,57
+bge-large,sentence-transformers,0.7463,0.9483,0.7124,175

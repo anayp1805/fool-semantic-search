@@ -1,0 +1,10 @@
+numpy
+pandas
+tqdm
+torch
+transformers
+sentence-transformers
+datasets
+bm25s
+PyStemmer
+pytest
