@@ -28,3 +28,14 @@ def test_jaccard_edge_cases():
     assert jaccard("same words", "Same words!") == 1.0
     assert jaccard("", "") == 0.0
     assert jaccard("the of and", "is a") == 0.0  # only stopwords
+
+
+def test_stopword_list_is_nltk_minus_kept_words():
+    from src.overlap import MEANING_WORDS, NEGATIONS, NLTK_ENGLISH, STOPWORDS
+    assert len(NLTK_ENGLISH) == 198
+    assert STOPWORDS == NLTK_ENGLISH - NEGATIONS - MEANING_WORDS
+
+
+def test_direction_and_quantity_words_are_kept():
+    assert tokenize("More patients than before") == ["more", "patients", "before"]
+    assert tokenize("all of the mice") == ["all", "mice"]
