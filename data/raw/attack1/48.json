@@ -1,0 +1,31 @@
+{
+ "qid": "48",
+ "claim": "A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v1",
+ "prompt_hash": "81446a86739b",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original: keep any negation, the direction of every effect (increases/decreases, higher/lower), every number and unit, and every named entity (genes, proteins, drugs, diseases, populations). Do not add, drop, hedge or strengthen any information. Use as few of the original words as possible. Reply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace words with synonyms or equivalent terms; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change both the words and the structure.\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in women under 50.\n{\"lexical\": \"Acetylsalicylic acid intake does not decrease the likelihood of cerebrovascular accidents in females younger than 50.\", \"syntactic\": \"In women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For females younger than 50, the likelihood of a cerebrovascular accident is not decreased by taking acetylsalicylic acid.\"}\n\nClaim: A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"A total of 1,000 individuals in the United Kingdom are asymptomatic bearers of variant Creutzfeldt-Jakob disease infection.\",\n  \"syntactic\": \"In the UK, approximately 1,000 people are carriers of the vCJD infection without displaying symptoms.\",\n  \"both\": \"Approximately 1,000 symptomless bearers of variant Creutzfeldt-Jakob disease infection reside in the United Kingdom.\"\n}"
+  }
+ ],
+ "parsed": {
+  "lexical": "A total of 1,000 individuals in the United Kingdom are asymptomatic bearers of variant Creutzfeldt-Jakob disease infection.",
+  "syntactic": "In the UK, approximately 1,000 people are carriers of the vCJD infection without displaying symptoms.",
+  "both": "Approximately 1,000 symptomless bearers of variant Creutzfeldt-Jakob disease infection reside in the United Kingdom."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.2"
+ },
+ "created": "2026-11-10T04:03:15"
+}

@@ -1,0 +1,31 @@
+{
+ "qid": "1",
+ "claim": "0-dimensional biomaterials show inductive properties.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v1",
+ "prompt_hash": "81446a86739b",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original: keep any negation, the direction of every effect (increases/decreases, higher/lower), every number and unit, and every named entity (genes, proteins, drugs, diseases, populations). Do not add, drop, hedge or strengthen any information. Use as few of the original words as possible. Reply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace words with synonyms or equivalent terms; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change both the words and the structure.\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in women under 50.\n{\"lexical\": \"Acetylsalicylic acid intake does not decrease the likelihood of cerebrovascular accidents in females younger than 50.\", \"syntactic\": \"In women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For females younger than 50, the likelihood of a cerebrovascular accident is not decreased by taking acetylsalicylic acid.\"}\n\nClaim: 0-dimensional biomaterials show inductive properties.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"0-dimensional biomaterials exhibit inductive properties.\",\n  \"syntactic\": \"The inductive properties are shown by 0-dimensional biomaterials.\",\n  \"both\": \"Zero-dimensional biomaterials display inductive characteristics.\"\n}"
+  }
+ ],
+ "parsed": {
+  "lexical": "0-dimensional biomaterials exhibit inductive properties.",
+  "syntactic": "The inductive properties are shown by 0-dimensional biomaterials.",
+  "both": "Zero-dimensional biomaterials display inductive characteristics."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.2"
+ },
+ "created": "2026-11-10T04:02:52"
+}
