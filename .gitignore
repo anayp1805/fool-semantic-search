@@ -1,7 +1,14 @@
 .venv/
-data/
+# data/: downloads stay local; only Person 3's attack outputs are shared
+data/*
+!data/attack1*.jsonl
+!data/attack2_filtered.jsonl
+!data/raw/
+data/raw/*
+!data/raw/attack1/
 cache/
 logs/
 __pycache__/
 *.pyc
 .DS_Store
+.env
