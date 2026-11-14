@@ -1,15 +1,14 @@
 """Attack 1: paraphrase each SciFact test claim three ways (lexical, syntactic, both)
 
-Generates with Llama-3.1-8B-Instruct and caches raw outputs in data/raw/attack1/ (use --force
-to regenerate). Then keeps lexical/both paraphrases with Jaccard < 0.4. Syntactic ones are kept
-regardless since they reuse the original words by design.
+Generates with Llama-3.1-8B-Instruct, N_SAMPLES samples per claim, and caches raw outputs in
+data/raw/attack1/ (use --force to regenerate). For lexical/both, the sample with the lowest Jaccard
+is used and kept if Jaccard < 0.4. Syntactic uses the first valid sample and is kept regardless,
+since it reuses the original words by design.
 
-Colab (L4/A100):
-    !git clone -b person3-attack1 https://github.com/anayp1805/fool-semantic-search.git
-    %cd fool-semantic-search
+Colab (L4/A100), after uploading and unzipping a `git archive` zip of the branch:
     !pip install -q -U "transformers>=4.43" accelerate datasets
     !python scripts/setup_data.py
-    import os; from google.colab import userdata; os.environ["HF_TOKEN"] = userdata.get("HF_TOKEN")
+    import os; from google.colab import userdata; os.environ["HF_TOKEN"] = userdata.get("hf_proj_token")
     !python scripts/make_attack1.py --limit 20
     !zip -qr raw_attack1.zip data/raw/attack1
 
@@ -32,32 +31,38 @@ from src.overlap import jaccard  # noqa: E402
 
 MODEL = "meta-llama/Llama-3.1-8B-Instruct"
 TYPES = ("lexical", "syntactic", "both")
-JACCARD_MAX = 0.4  
-JACCARD_TYPES = ("lexical", "both")  
+JACCARD_MAX = 0.4
+JACCARD_TYPES = ("lexical", "both")
 RAW = DATA / "raw" / "attack1"
 GEN = dict(temperature=0.7, top_p=0.9, max_new_tokens=256)
-MAX_ATTEMPTS = 3
+N_SAMPLES = 3  # valid samples wanted per claim (best-of-N by Jaccard for lexical/both)
+MAX_ATTEMPTS = 3  # generate() rounds per claim, each returning N_SAMPLES sequences
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 SYSTEM = (
-    "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original: "
-    "keep any negation, the direction of every effect (increases/decreases, higher/lower), every number "
-    "and unit, and every named entity (genes, proteins, drugs, diseases, populations). Do not add, drop, "
-    "hedge or strengthen any information. Use as few of the original words as possible. "
+    "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n"
+    "- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n"
+    "- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, "
+    "at least, ...). Never turn an exact amount into an approximate one or the reverse.\n"
+    "- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write "
+    "out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n"
+    "- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n"
+    "- Do not add, drop, hedge or strengthen any information.\n"
     "Reply with JSON only."
 )
 USER = """Rewrite the claim three ways:
-1. "lexical": replace words with synonyms or equivalent terms; keep the sentence structure.
+1. "lexical": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.
 2. "syntactic": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.
-3. "both": change both the words and the structure.
+3. "both": change the structure AND replace every word except named entities, numbers and quantity words.
+Changing only one or two words is not enough for "lexical" or "both".
 
 Example
-Claim: Aspirin use does not lower the risk of stroke in women under 50.
-{{"lexical": "Acetylsalicylic acid intake does not decrease the likelihood of cerebrovascular accidents in females younger than 50.", "syntactic": "In women under 50, the risk of stroke is not lowered by the use of aspirin.", "both": "For females younger than 50, the likelihood of a cerebrovascular accident is not decreased by taking acetylsalicylic acid."}}
+Claim: Aspirin use does not lower the risk of stroke in all women under 50.
+{{"lexical": "Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.", "syntactic": "In all women under 50, the risk of stroke is not lowered by the use of aspirin.", "both": "For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin."}}
 
 Claim: {claim}
 Return only JSON with the keys "lexical", "syntactic" and "both"."""
-PROMPT_HASH = hashlib.sha256((MODEL + SYSTEM + USER + json.dumps(GEN)).encode()).hexdigest()[:12]
+PROMPT_HASH = hashlib.sha256((MODEL + SYSTEM + USER + json.dumps(GEN) + str(N_SAMPLES)).encode()).hexdigest()[:12]
 
 
 def messages(claim):
@@ -96,14 +101,17 @@ class Generator:
         self.model = AutoModelForCausalLM.from_pretrained(MODEL, **kw)
         self.dtype = str(kw.get("torch_dtype", quant))
 
-    def __call__(self, claim, seed):
+    def __call__(self, claim, seed, n):
+        """n sampled outputs (decoded strings) for one claim."""
         from transformers import set_seed
         set_seed(seed)
         enc = self.tok.apply_chat_template(messages(claim), add_generation_prompt=True,
                                            return_tensors="pt", return_dict=True).to(self.model.device)
         with self.torch.no_grad():
-            out = self.model.generate(**enc, do_sample=True, pad_token_id=self.tok.eos_token_id, **GEN)
-        return self.tok.decode(out[0, enc["input_ids"].shape[1]:], skip_special_tokens=True)
+            out = self.model.generate(**enc, do_sample=True, num_return_sequences=n,
+                                      pad_token_id=self.tok.eos_token_id, **GEN)
+        start = enc["input_ids"].shape[1]
+        return [self.tok.decode(o[start:], skip_special_tokens=True) for o in out]
 
 
 def generate(claims, quant, force):
@@ -125,21 +133,25 @@ def generate(claims, quant, force):
     import torch
     import transformers
     for n, qid in enumerate(todo, 1):
-        attempts, parsed = [], None
+        attempts, samples = [], []
         for i in range(MAX_ATTEMPTS):
-            text = gen(claims[qid], SEED + i)
-            attempts.append({"seed": SEED + i, "output": text})
-            parsed = parse(text)
-            if parsed:
+            for text in gen(claims[qid], SEED + i, N_SAMPLES):
+                p = parse(text)
+                attempts.append({"seed": SEED + i, "output": text, "valid": p is not None})
+                if p and len(samples) < N_SAMPLES:
+                    samples.append(p)
+            if len(samples) == N_SAMPLES:
                 break
+        parsed = samples[0] if samples else None
         rec = {"qid": qid, "claim": claims[qid], "model": MODEL, "prompt_version": PROMPT_VERSION,
                "prompt_hash": PROMPT_HASH, "system": SYSTEM, "user": USER.format(claim=claims[qid]),
-               "params": GEN, "dtype": gen.dtype, "attempts": attempts, "parsed": parsed,
+               "params": {**GEN, "num_return_sequences": N_SAMPLES}, "dtype": gen.dtype,
+               "attempts": attempts, "samples": samples, "parsed": parsed,
                "versions": {"torch": torch.__version__, "transformers": transformers.__version__},
                "created": time.strftime("%Y-%m-%dT%H:%M:%S")}
         (RAW / f"{qid}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False))
-        print(f"[{n}/{len(todo)}] {qid} {'ok' if parsed else 'PARSE FAILED'} ({len(attempts)} attempt(s))",
-              flush=True)
+        print(f"[{n}/{len(todo)}] {qid} {len(samples)}/{N_SAMPLES} valid samples "
+              f"({len(attempts)} output(s)){'' if samples else ' PARSE FAILED'}", flush=True)
 
 
 def build(claims, suffix):
@@ -152,17 +164,21 @@ def build(claims, suffix):
             missing.append(qid)
             continue
         rec = json.loads(path.read_text())
+        samples = rec.get("samples") or ([rec["parsed"]] if rec.get("parsed") else [])  # v1 cache: 1 sample
         for t in TYPES:
             counts[t]["generated"] += 1
-            if not rec["parsed"]:
+            if not samples:
                 counts[t]["failed_parse"] += 1
                 continue
-            text = rec["parsed"][t]
-            j = jaccard(claims[qid], text)
+            js = [jaccard(claims[qid], s[t]) for s in samples]
+            pick = min(range(len(samples)), key=js.__getitem__) if t in JACCARD_TYPES else 0
+            text, j = samples[pick][t], js[pick]
             ok = j < JACCARD_MAX or t not in JACCARD_TYPES
             counts[t]["final" if ok else "failed_jaccard"] += 1
             high_syntactic += t not in JACCARD_TYPES and j >= JACCARD_MAX
-            candidates.append({"qid": qid, "query": text, "type": t, "jaccard": round(j, 4), "pass_jaccard": ok})
+            candidates.append({"qid": qid, "query": text, "type": t, "jaccard": round(j, 4), "pass_jaccard": ok,
+                               "sample": pick, "n_samples": len(samples),
+                               "prompt_version": rec.get("prompt_version")})
             if not ok:
                 failures.append((qid, t, j, claims[qid], text))
 
