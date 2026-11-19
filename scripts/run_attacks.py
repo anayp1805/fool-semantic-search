@@ -13,7 +13,13 @@ Conditions (each is used only if its file exists in data/):
   rewrite_attack2  data/rewrite_attack2.jsonl  Attack 2 after query rewriting
 
 Relevance labels still hold for Attack 1, stance edits and rewritten clean claims, so those rows get
-nDCG@10, Recall@100, MRR@10 and the nDCG@10 drop from the clean run. Topic edits change which documents
+nDCG@10, Recall@100, MRR@10 and the nDCG@10 drop from the clean run.
+
+"Same pipeline" columns compare an edited query with its original claim run through the same pipeline:
+  attack1 / attack2                  edited query  vs  original claim          (no rewriting on either side)
+  rewrite_attack1 / rewrite_attack2  rewritten edit vs rewritten original claim (rewriting on both sides)
+This isolates the effect of the edit itself. Comparing a rewritten edit with the un-rewritten clean run
+would mix the edit's effect with the reshuffling that rewriting causes on its own. Topic edits change which documents
 are relevant, so they only get top-10 overlap with the clean run. Confidence intervals are computed per
 original claim (edits of the same claim are averaged first), so several edits of one claim are not
 counted as independent samples.
@@ -126,6 +132,7 @@ def main():
 
     # ---- attack and rewrite conditions ----
     rows = []
+    rw_clean, rw_clean_ndcg = {}, {}  # system -> {claim id: ranking / nDCG@10} for rewritten clean claims
     for cond in args.conditions:
         path = DATA / f"{cond}.jsonl"
         if not path.exists():
@@ -140,6 +147,16 @@ def main():
         for name in args.systems:
             run = get_run(systems, name, corpus, cond, aq, args.recompute)
             ov = top10_overlap_per_edit(run, meta, clean[name])
+            if cond == "rewrite_clean":
+                rw_clean[name] = {meta[a]["qid"]: run[a] for a in meta}
+                rw_clean_ndcg[name] = per_query_scores(rw_clean[name], test_qrels)["ndcg@10"]
+            if cond in ("attack1", "attack2"):
+                ref_run, ref_ndcg = clean[name], clean_pq[name]["ndcg@10"]
+            elif cond.startswith("rewrite_attack") and name in rw_clean:
+                ref_run, ref_ndcg = rw_clean[name], rw_clean_ndcg[name]
+            else:
+                ref_run, ref_ndcg = None, None
+            ov_sp = top10_overlap_per_edit(run, meta, ref_run) if ref_run else {}
             for group, ids in groups.items():
                 lab_ids = [a for a in ids if labels_hold(meta[a]["type"])]
                 row = {"condition": cond, "system": name, "group": group, "n_edits": len(ids),
@@ -150,14 +167,31 @@ def main():
                     s = {m: sum(v.values()) / len(v) for m, v in pq.items()}
                     drop = {a: clean_pq[name]["ndcg@10"][meta[a]["qid"]] - pq["ndcg@10"][a] for a in lab_ids}
                     d_mean, d_lo, d_hi, _ = claim_ci(drop, meta)
+                    if ref_ndcg is not None:
+                        drop_sp = {a: ref_ndcg[meta[a]["qid"]] - pq["ndcg@10"][a] for a in lab_ids
+                                   if meta[a]["qid"] in ref_ndcg}
+                        sp = claim_ci(drop_sp, meta)[:3]
+                    else:
+                        sp = ("", "", "")
                     row.update({"n_labeled": len(lab_ids), "ndcg@10": r4(s["ndcg@10"]),
                                 "recall@100": r4(s["recall@100"]), "mrr@10": r4(s["mrr@10"]),
-                                "ndcg@10_drop": r4(d_mean), "drop_ci_low": r4(d_lo), "drop_ci_high": r4(d_hi)})
+                                "ndcg@10_drop": r4(d_mean), "drop_ci_low": r4(d_lo), "drop_ci_high": r4(d_hi),
+                                "ndcg@10_drop_same_pipeline": r4(sp[0]) if sp[0] != "" else "",
+                                "drop_sp_ci_low": r4(sp[1]) if sp[1] != "" else "",
+                                "drop_sp_ci_high": r4(sp[2]) if sp[2] != "" else ""})
                 else:
                     row.update({"n_labeled": 0, "ndcg@10": "", "recall@100": "", "mrr@10": "",
-                                "ndcg@10_drop": "", "drop_ci_low": "", "drop_ci_high": ""})
+                                "ndcg@10_drop": "", "drop_ci_low": "", "drop_ci_high": "",
+                                "ndcg@10_drop_same_pipeline": "", "drop_sp_ci_low": "", "drop_sp_ci_high": ""})
                 o_mean, o_lo, o_hi, _ = claim_ci({a: ov[a] for a in ids if a in ov}, meta)
                 row.update({"top10_overlap": r4(o_mean), "overlap_ci_low": r4(o_lo), "overlap_ci_high": r4(o_hi)})
+                sp_vals = {a: ov_sp[a] for a in ids if a in ov_sp}
+                if sp_vals:
+                    m, lo, hi, _ = claim_ci(sp_vals, meta)
+                    row.update({"top10_overlap_same_pipeline": r4(m), "overlap_sp_ci_low": r4(lo),
+                                "overlap_sp_ci_high": r4(hi)})
+                else:
+                    row.update({"top10_overlap_same_pipeline": "", "overlap_sp_ci_low": "", "overlap_sp_ci_high": ""})
                 rows.append(row)
             print(f"  {name}: done", flush=True)
         with open(RESULTS / "attack_scores.csv", "w", newline="") as f:  # rewritten each time
