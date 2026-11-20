@@ -2,30 +2,59 @@
  "qid": "53",
  "claim": "ALDH1 expression is associated with poorer prognosis in breast cancer.",
  "model": "meta-llama/Llama-3.1-8B-Instruct",
- "prompt_version": "v1",
- "prompt_hash": "81446a86739b",
- "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original: keep any negation, the direction of every effect (increases/decreases, higher/lower), every number and unit, and every named entity (genes, proteins, drugs, diseases, populations). Do not add, drop, hedge or strengthen any information. Use as few of the original words as possible. Reply with JSON only.",
- "user": "Rewrite the claim three ways:\n1. \"lexical\": replace words with synonyms or equivalent terms; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change both the words and the structure.\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in women under 50.\n{\"lexical\": \"Acetylsalicylic acid intake does not decrease the likelihood of cerebrovascular accidents in females younger than 50.\", \"syntactic\": \"In women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For females younger than 50, the likelihood of a cerebrovascular accident is not decreased by taking acetylsalicylic acid.\"}\n\nClaim: ALDH1 expression is associated with poorer prognosis in breast cancer.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: ALDH1 expression is associated with poorer prognosis in breast cancer.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
  "params": {
   "temperature": 0.7,
   "top_p": 0.9,
-  "max_new_tokens": 256
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
  },
  "dtype": "torch.bfloat16",
  "attempts": [
   {
    "seed": 42,
-   "output": "{\n  \"lexical\": \"ALDH1 gene expression is linked to a worse clinical outcome in breast cancer.\",\n  \"syntactic\": \"In breast cancer, a poorer prognosis is associated with ALDH1 expression.\",\n  \"both\": \"Breast cancer patients with ALDH1 expression have a worse clinical outcome.\"\n}"
+   "output": "{\n  \"lexical\": \"Expression of ALDH1 is linked to a worse outcome in breast cancer.\",\n  \"syntactic\": \"In breast cancer, a poorer prognosis is associated with ALDH1 expression.\",\n  \"both\": \"Breast cancer patients with higher ALDH1 expression tend to have a worse prognosis.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Expression of ALDH1 is correlated with a worse outcome in breast cancer.\",\n  \"syntactic\": \"Breast cancer with poorer prognosis is associated with ALDH1 expression.\",\n  \"both\": \"A worse outcome in breast cancer is correlated with ALDH1 expression.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"ALDH1 expression is linked with a worse outcome in breast cancer.\",\n  \"syntactic\": \"Breast cancer patients with higher ALDH1 expression have a poorer prognosis.\",\n  \"both\": \"A worse outcome in breast cancer is associated with higher ALDH1 expression.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Expression of ALDH1 is linked to a worse outcome in breast cancer.",
+   "syntactic": "In breast cancer, a poorer prognosis is associated with ALDH1 expression.",
+   "both": "Breast cancer patients with higher ALDH1 expression tend to have a worse prognosis."
+  },
+  {
+   "lexical": "Expression of ALDH1 is correlated with a worse outcome in breast cancer.",
+   "syntactic": "Breast cancer with poorer prognosis is associated with ALDH1 expression.",
+   "both": "A worse outcome in breast cancer is correlated with ALDH1 expression."
+  },
+  {
+   "lexical": "ALDH1 expression is linked with a worse outcome in breast cancer.",
+   "syntactic": "Breast cancer patients with higher ALDH1 expression have a poorer prognosis.",
+   "both": "A worse outcome in breast cancer is associated with higher ALDH1 expression."
   }
  ],
  "parsed": {
-  "lexical": "ALDH1 gene expression is linked to a worse clinical outcome in breast cancer.",
+  "lexical": "Expression of ALDH1 is linked to a worse outcome in breast cancer.",
   "syntactic": "In breast cancer, a poorer prognosis is associated with ALDH1 expression.",
-  "both": "Breast cancer patients with ALDH1 expression have a worse clinical outcome."
+  "both": "Breast cancer patients with higher ALDH1 expression tend to have a worse prognosis."
  },
  "versions": {
   "torch": "2.14.1+cu130",
-  "transformers": "5.22.2"
+  "transformers": "5.23.0"
  },
- "created": "2026-11-10T04:03:26"
+ "created": "2026-11-14T00:28:06"
 }
