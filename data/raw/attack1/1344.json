@@ -1,0 +1,60 @@
+{
+ "qid": "1344",
+ "claim": "Up-regulation of the p53 pathway and related molecular events casues cancer resistance and results in a significantly shortened lifespan marked by senescent cells and accelerated organismal aging.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Up-regulation of the p53 pathway and related molecular events casues cancer resistance and results in a significantly shortened lifespan marked by senescent cells and accelerated organismal aging.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Activation of the p53 pathway and associated molecular phenomena leads to cancer resistance and is characterized by cells that have become senescent and an organismal aging process that is significantly accelerated.\",\n  \"syntactic\": \"Cancer resistance and a significantly shortened lifespan, marked by senescent cells and accelerated organismal aging, result from the up-regulation of the p53 pathway and related molecular events.\",\n  \"both\": \"The up-regulation of the p53 pathway and associated molecular phenomena is responsible for cancer resistance and is characterized by an organismal aging process that is significantly accelerated and by the presence of cells that have become senescent.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Activation of the p53 pathway and associated molecular processes leads to cancer resistance and is characterized by a substantially reduced lifespan, featuring senescent cells and accelerated organismal aging.\",\n  \"syntactic\": \"Cancer resistance and a significantly shortened lifespan marked by senescent cells and accelerated organismal aging result from the up-regulation of the p53 pathway and related molecular events.\",\n  \"both\": \"The up-regulation of the p53 pathway and associated molecular processes results in cancer resistance and a significantly shortened lifespan, marked by the presence of senescent cells and accelerated organismal aging.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Activation of the p53 pathway and associated molecular phenomena leads to cancer resistance and is accompanied by a significantly abbreviated lifespan characterized by senescent cells and accelerated organismal aging.\",\n  \"syntactic\": \"Cancer resistance and a lifespan significantly shortened by senescent cells and accelerated organismal aging result from the up-regulation of the p53 pathway and related molecular events.\",\n  \"both\": \"The activation of the p53 pathway and associated molecular phenomena leads to cancer resistance and is associated with a significantly abbreviated lifespan marked by the presence of senescent cells and accelerated organismal aging.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Activation of the p53 pathway and associated molecular phenomena leads to cancer resistance and is characterized by cells that have become senescent and an organismal aging process that is significantly accelerated.",
+   "syntactic": "Cancer resistance and a significantly shortened lifespan, marked by senescent cells and accelerated organismal aging, result from the up-regulation of the p53 pathway and related molecular events.",
+   "both": "The up-regulation of the p53 pathway and associated molecular phenomena is responsible for cancer resistance and is characterized by an organismal aging process that is significantly accelerated and by the presence of cells that have become senescent."
+  },
+  {
+   "lexical": "Activation of the p53 pathway and associated molecular processes leads to cancer resistance and is characterized by a substantially reduced lifespan, featuring senescent cells and accelerated organismal aging.",
+   "syntactic": "Cancer resistance and a significantly shortened lifespan marked by senescent cells and accelerated organismal aging result from the up-regulation of the p53 pathway and related molecular events.",
+   "both": "The up-regulation of the p53 pathway and associated molecular processes results in cancer resistance and a significantly shortened lifespan, marked by the presence of senescent cells and accelerated organismal aging."
+  },
+  {
+   "lexical": "Activation of the p53 pathway and associated molecular phenomena leads to cancer resistance and is accompanied by a significantly abbreviated lifespan characterized by senescent cells and accelerated organismal aging.",
+   "syntactic": "Cancer resistance and a lifespan significantly shortened by senescent cells and accelerated organismal aging result from the up-regulation of the p53 pathway and related molecular events.",
+   "both": "The activation of the p53 pathway and associated molecular phenomena leads to cancer resistance and is associated with a significantly abbreviated lifespan marked by the presence of senescent cells and accelerated organismal aging."
+  }
+ ],
+ "parsed": {
+  "lexical": "Activation of the p53 pathway and associated molecular phenomena leads to cancer resistance and is characterized by cells that have become senescent and an organismal aging process that is significantly accelerated.",
+  "syntactic": "Cancer resistance and a significantly shortened lifespan, marked by senescent cells and accelerated organismal aging, result from the up-regulation of the p53 pathway and related molecular events.",
+  "both": "The up-regulation of the p53 pathway and associated molecular phenomena is responsible for cancer resistance and is characterized by an organismal aging process that is significantly accelerated and by the presence of cells that have become senescent."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T12:52:07"
+}

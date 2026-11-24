@@ -1,0 +1,60 @@
+{
+ "qid": "1200",
+ "claim": "The binding orientation of the ML-SA1 activator at hTRPML2 is different from the binding orientation of the ML-SA1 activator at hTRPML1.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: The binding orientation of the ML-SA1 activator at hTRPML2 is different from the binding orientation of the ML-SA1 activator at hTRPML1.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The binding configuration of the ML-SA1 activator at hTRPML2 diverges from the binding configuration of the ML-SA1 activator at hTRPML1.\",\n  \"syntactic\": \"At hTRPML2, the binding orientation of the ML-SA1 activator differs from that at hTRPML1.\",\n  \"both\": \"The binding configuration of the ML-SA1 activator at hTRPML2 contrasts with the binding configuration of the ML-SA1 activator at hTRPML1.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The binding orientation of the ML-SA1 activator differs from that of the ML-SA1 activator at hTRPML1 when it binds to hTRPML2.\",\n  \"syntactic\": \"The binding orientation of the ML-SA1 activator at hTRPML2 is distinct from that at hTRPML1.\",\n  \"both\": \"The orientation of the ML-SA1 activator when it binds to hTRPML2 is distinct from its orientation when it binds to hTRPML1.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The binding configuration of the ML-SA1 activator differs from the binding configuration of the ML-SA1 activator at hTRPML1.\",\n  \"syntactic\": \"The binding orientations of the ML-SA1 activator at hTRPML1 and hTRPML2 are different.\",\n  \"both\": \"The binding configurations of the ML-SA1 activator at hTRPML1 and hTRPML2 are distinct.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "The binding configuration of the ML-SA1 activator at hTRPML2 diverges from the binding configuration of the ML-SA1 activator at hTRPML1.",
+   "syntactic": "At hTRPML2, the binding orientation of the ML-SA1 activator differs from that at hTRPML1.",
+   "both": "The binding configuration of the ML-SA1 activator at hTRPML2 contrasts with the binding configuration of the ML-SA1 activator at hTRPML1."
+  },
+  {
+   "lexical": "The binding orientation of the ML-SA1 activator differs from that of the ML-SA1 activator at hTRPML1 when it binds to hTRPML2.",
+   "syntactic": "The binding orientation of the ML-SA1 activator at hTRPML2 is distinct from that at hTRPML1.",
+   "both": "The orientation of the ML-SA1 activator when it binds to hTRPML2 is distinct from its orientation when it binds to hTRPML1."
+  },
+  {
+   "lexical": "The binding configuration of the ML-SA1 activator differs from the binding configuration of the ML-SA1 activator at hTRPML1.",
+   "syntactic": "The binding orientations of the ML-SA1 activator at hTRPML1 and hTRPML2 are different.",
+   "both": "The binding configurations of the ML-SA1 activator at hTRPML1 and hTRPML2 are distinct."
+  }
+ ],
+ "parsed": {
+  "lexical": "The binding configuration of the ML-SA1 activator at hTRPML2 diverges from the binding configuration of the ML-SA1 activator at hTRPML1.",
+  "syntactic": "At hTRPML2, the binding orientation of the ML-SA1 activator differs from that at hTRPML1.",
+  "both": "The binding configuration of the ML-SA1 activator at hTRPML2 contrasts with the binding configuration of the ML-SA1 activator at hTRPML1."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T11:45:15"
+}

@@ -1,0 +1,60 @@
+{
+ "qid": "960",
+ "claim": "Polymeal nutrition reduces cardiovascular mortality.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Polymeal nutrition reduces cardiovascular mortality.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"A Polymeal diet decreases cardiovascular death rates.\",\n  \"syntactic\": \"Cardiovascular mortality is decreased by Polymeal nutrition.\",\n  \"both\": \"Polymeal nutrition decreases cardiovascular death.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Polymeal consumption reduces cardiovascular mortality rates.\",\n  \"syntactic\": \"The reduction in cardiovascular mortality is achieved by the consumption of polymeal nutrition.\",\n  \"both\": \"The consumption of polymeal nutrition results in a reduction in cardiovascular mortality rates.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Polymeal consumption decreases cardiovascular mortality.\",\n  \"syntactic\": \"Cardiovascular mortality is decreased by polymeal nutrition.\",\n  \"both\": \"Polymeal consumption decreases mortality due to cardiovascular disease.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "A Polymeal diet decreases cardiovascular death rates.",
+   "syntactic": "Cardiovascular mortality is decreased by Polymeal nutrition.",
+   "both": "Polymeal nutrition decreases cardiovascular death."
+  },
+  {
+   "lexical": "Polymeal consumption reduces cardiovascular mortality rates.",
+   "syntactic": "The reduction in cardiovascular mortality is achieved by the consumption of polymeal nutrition.",
+   "both": "The consumption of polymeal nutrition results in a reduction in cardiovascular mortality rates."
+  },
+  {
+   "lexical": "Polymeal consumption decreases cardiovascular mortality.",
+   "syntactic": "Cardiovascular mortality is decreased by polymeal nutrition.",
+   "both": "Polymeal consumption decreases mortality due to cardiovascular disease."
+  }
+ ],
+ "parsed": {
+  "lexical": "A Polymeal diet decreases cardiovascular death rates.",
+  "syntactic": "Cardiovascular mortality is decreased by Polymeal nutrition.",
+  "both": "Polymeal nutrition decreases cardiovascular death."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T10:25:37"
+}

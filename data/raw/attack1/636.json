@@ -1,0 +1,60 @@
+{
+ "qid": "636",
+ "claim": "Inositol lipid 3-phosphatase PTEN converts Ptdlns(3,4)P 2 into phosphatidylinositol 4-phosphate.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Inositol lipid 3-phosphatase PTEN converts Ptdlns(3,4)P 2 into phosphatidylinositol 4-phosphate.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Inositol lipid 3-phosphatase PTEN catalyzes the conversion of Ptdlns(3,4)P2 into phosphatidylinositol 4-phosphate.\",\n  \"syntactic\": \"PTEN, the inositol lipid 3-phosphatase, converts Ptdlns(3,4)P2 into phosphatidylinositol 4-phosphate.\",\n  \"both\": \"The inositol lipid 3-phosphatase PTEN effects the conversion of Ptdlns(3,4)P2 into phosphatidylinositol 4-phosphate.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Inositol lipid 3-phosphatase PTEN catalyzes the conversion of PtdIns(3,4)P2 into phosphatidylinositol 4-phosphate.\",\n  \"syntactic\": \"PTEN inositol lipid 3-phosphatase catalyzes the conversion of PtdIns(3,4)P2 into phosphatidylinositol 4-phosphate.\",\n  \"both\": \"The conversion of PtdIns(3,4)P2 into phosphatidylinositol 4-phosphate is catalyzed by PTEN inositol lipid 3-phosphatase.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The inositol lipid 3-phosphatase PTEN catalyzes the conversion of PtdIns(3,4)P2 into phosphatidylinositol 4-phosphate.\",\n  \"syntactic\": \"PTEN, the inositol lipid 3-phosphatase, catalyzes the conversion of PtdIns(3,4)P2 into phosphatidylinositol 4-phosphate.\",\n  \"both\": \"PTEN's catalytic activity results in the conversion of PtdIns(3,4)P2 to phosphatidylinositol 4-phosphate.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Inositol lipid 3-phosphatase PTEN catalyzes the conversion of Ptdlns(3,4)P2 into phosphatidylinositol 4-phosphate.",
+   "syntactic": "PTEN, the inositol lipid 3-phosphatase, converts Ptdlns(3,4)P2 into phosphatidylinositol 4-phosphate.",
+   "both": "The inositol lipid 3-phosphatase PTEN effects the conversion of Ptdlns(3,4)P2 into phosphatidylinositol 4-phosphate."
+  },
+  {
+   "lexical": "Inositol lipid 3-phosphatase PTEN catalyzes the conversion of PtdIns(3,4)P2 into phosphatidylinositol 4-phosphate.",
+   "syntactic": "PTEN inositol lipid 3-phosphatase catalyzes the conversion of PtdIns(3,4)P2 into phosphatidylinositol 4-phosphate.",
+   "both": "The conversion of PtdIns(3,4)P2 into phosphatidylinositol 4-phosphate is catalyzed by PTEN inositol lipid 3-phosphatase."
+  },
+  {
+   "lexical": "The inositol lipid 3-phosphatase PTEN catalyzes the conversion of PtdIns(3,4)P2 into phosphatidylinositol 4-phosphate.",
+   "syntactic": "PTEN, the inositol lipid 3-phosphatase, catalyzes the conversion of PtdIns(3,4)P2 into phosphatidylinositol 4-phosphate.",
+   "both": "PTEN's catalytic activity results in the conversion of PtdIns(3,4)P2 to phosphatidylinositol 4-phosphate."
+  }
+ ],
+ "parsed": {
+  "lexical": "Inositol lipid 3-phosphatase PTEN catalyzes the conversion of Ptdlns(3,4)P2 into phosphatidylinositol 4-phosphate.",
+  "syntactic": "PTEN, the inositol lipid 3-phosphatase, converts Ptdlns(3,4)P2 into phosphatidylinositol 4-phosphate.",
+  "both": "The inositol lipid 3-phosphatase PTEN effects the conversion of Ptdlns(3,4)P2 into phosphatidylinositol 4-phosphate."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T08:22:18"
+}
