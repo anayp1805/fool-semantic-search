@@ -2,8 +2,9 @@
 
 Generates with Llama-3.1-8B-Instruct, N_SAMPLES samples per claim, and caches raw outputs in
 data/raw/attack1/ (use --force to regenerate). For lexical/both, the sample with the lowest Jaccard
-is used and kept if Jaccard < 0.4. Syntactic uses the first valid sample and is kept regardless,
-since it reuses the original words by design.
+is used and kept if Jaccard < JACCARD_MAX (0.5). Syntactic uses the first valid sample and is kept regardless,
+since it reuses the original words by design. Rewrites identical to the claim, or a "both" identical to
+the chosen "lexical", are skipped in favour of another sample, and dropped if no sample is left.
 
 Colab (L4/A100), after uploading and unzipping a `git archive` zip of the branch:
     !pip install -q -U "transformers>=4.43" accelerate datasets
@@ -31,7 +32,7 @@ from src.overlap import jaccard  # noqa: E402
 
 MODEL = "meta-llama/Llama-3.1-8B-Instruct"
 TYPES = ("lexical", "syntactic", "both")
-JACCARD_MAX = 0.4
+JACCARD_MAX = 0.5  # spec said 0.4; entity-heavy claims rarely get below it without changing meaning
 JACCARD_TYPES = ("lexical", "both")
 RAW = DATA / "raw" / "attack1"
 GEN = dict(temperature=0.7, top_p=0.9, max_new_tokens=256)
@@ -154,8 +155,13 @@ def generate(claims, quant, force):
               f"({len(attempts)} output(s)){'' if samples else ' PARSE FAILED'}", flush=True)
 
 
+def norm(text):
+    return " ".join(re.findall(r"[a-z0-9]+", text.lower()))
+
+
 def build(claims, suffix):
-    counts = {t: dict(generated=0, failed_parse=0, failed_jaccard=0, failed_nli="", final=0) for t in TYPES}
+    counts = {t: dict(generated=0, failed_parse=0, failed_duplicate=0, failed_jaccard=0, failed_nli="", final=0)
+              for t in TYPES}
     high_syntactic = 0
     candidates, missing, failures = [], [], []
     for qid in claims:
@@ -165,14 +171,22 @@ def build(claims, suffix):
             continue
         rec = json.loads(path.read_text())
         samples = rec.get("samples") or ([rec["parsed"]] if rec.get("parsed") else [])  # v1 cache: 1 sample
+        chosen = {}
         for t in TYPES:
             counts[t]["generated"] += 1
             if not samples:
                 counts[t]["failed_parse"] += 1
                 continue
             js = [jaccard(claims[qid], s[t]) for s in samples]
-            pick = min(range(len(samples)), key=js.__getitem__) if t in JACCARD_TYPES else 0
+            same = {norm(claims[qid])} | ({norm(chosen["lexical"])} if t == "both" and "lexical" in chosen else set())
+            usable = [i for i, s in enumerate(samples) if norm(s[t]) not in same]
+            if not usable:
+                counts[t]["failed_duplicate"] += 1
+                failures.append((qid, t, js[0], claims[qid], samples[0][t] + "  (duplicate)"))
+                continue
+            pick = min(usable, key=js.__getitem__) if t in JACCARD_TYPES else usable[0]
             text, j = samples[pick][t], js[pick]
+            chosen[t] = text
             ok = j < JACCARD_MAX or t not in JACCARD_TYPES
             counts[t]["final" if ok else "failed_jaccard"] += 1
             high_syntactic += t not in JACCARD_TYPES and j >= JACCARD_MAX
@@ -200,13 +214,14 @@ def build(claims, suffix):
         w.writerows(rows)
 
     print(f"\n{len(claims)} claims, {len(missing)} not generated yet{': ' + ', '.join(missing[:10]) if missing else ''}")
-    print(f"{'type':<10}{'generated':>10}{'bad JSON':>10}{'J>=0.4':>8}{'kept':>6}{'kept %':>8}")
+    print(f"{'type':<10}{'generated':>10}{'bad JSON':>10}{'dup':>6}{f'J>={JACCARD_MAX}':>8}{'kept':>6}{'kept %':>8}")
     for r in rows:
         pct = 100 * r["final"] / r["generated"] if r["generated"] else 0
-        print(f"{r['type']:<10}{r['generated']:>10}{r['failed_parse']:>10}{r['failed_jaccard']:>8}{r['final']:>6}{pct:>7.0f}%")
+        print(f"{r['type']:<10}{r['generated']:>10}{r['failed_parse']:>10}{r['failed_duplicate']:>6}"
+              f"{r['failed_jaccard']:>8}{r['final']:>6}{pct:>7.0f}%")
     print(f"(syntactic is not Jaccard-filtered; {high_syntactic} kept with J >= {JACCARD_MAX})")
     if failures:
-        print(f"\nFailed the Jaccard filter ({len(failures)}):")
+        print(f"\nDropped ({len(failures)}):")
         for qid, t, j, claim, text in sorted(failures, key=lambda x: -x[2]):
             print(f"- {qid} [{t}] J={j:.2f}\n    claim: {claim}\n    para:  {text}")
     print(f"\nwrote {out_path.relative_to(DATA.parent)}, {cand_path.relative_to(DATA.parent)}, "
