@@ -1,0 +1,60 @@
+{
+ "qid": "1339",
+ "claim": "Ultrasound guidance significantly raises the number of traumatic procedures when attempting needle insertion.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Ultrasound guidance significantly raises the number of traumatic procedures when attempting needle insertion.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The use of ultrasound significantly increases the amount of traumatic procedures when trying to insert a needle.\",\n  \"syntactic\": \"Needle insertion attempts that utilize ultrasound guidance result in a significantly higher number of traumatic procedures.\",\n  \"both\": \"The utilization of ultrasound during needle insertion attempts leads to a substantial increase in the total number of traumatic procedures.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The use of ultrasound significantly increases the quantity of traumatic procedures when attempting to insert a needle.\",\n  \"syntactic\": \"Needle insertion procedures that are traumatic in nature significantly increase in number when ultrasound guidance is attempted.\",\n  \"both\": \"The number of traumatic procedures significantly increases when attempting to insert a needle with the assistance of ultrasound.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The use of ultrasound significantly increases the quantity of traumatic procedures during needle insertion attempts.\",\n  \"syntactic\": \"When attempting needle insertion, the number of traumatic procedures is significantly increased by ultrasound guidance.\",\n  \"both\": \"The use of ultrasound significantly raises the number of traumatic procedures when attempting needle insertion.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "The use of ultrasound significantly increases the amount of traumatic procedures when trying to insert a needle.",
+   "syntactic": "Needle insertion attempts that utilize ultrasound guidance result in a significantly higher number of traumatic procedures.",
+   "both": "The utilization of ultrasound during needle insertion attempts leads to a substantial increase in the total number of traumatic procedures."
+  },
+  {
+   "lexical": "The use of ultrasound significantly increases the quantity of traumatic procedures when attempting to insert a needle.",
+   "syntactic": "Needle insertion procedures that are traumatic in nature significantly increase in number when ultrasound guidance is attempted.",
+   "both": "The number of traumatic procedures significantly increases when attempting to insert a needle with the assistance of ultrasound."
+  },
+  {
+   "lexical": "The use of ultrasound significantly increases the quantity of traumatic procedures during needle insertion attempts.",
+   "syntactic": "When attempting needle insertion, the number of traumatic procedures is significantly increased by ultrasound guidance.",
+   "both": "The use of ultrasound significantly raises the number of traumatic procedures when attempting needle insertion."
+  }
+ ],
+ "parsed": {
+  "lexical": "The use of ultrasound significantly increases the amount of traumatic procedures when trying to insert a needle.",
+  "syntactic": "Needle insertion attempts that utilize ultrasound guidance result in a significantly higher number of traumatic procedures.",
+  "both": "The utilization of ultrasound during needle insertion attempts leads to a substantial increase in the total number of traumatic procedures."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T12:49:20"
+}

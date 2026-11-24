@@ -1,0 +1,60 @@
+{
+ "qid": "1107",
+ "claim": "Subcutaneous fat depots undergo extensive browning processes after cold exposure.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Subcutaneous fat depots undergo extensive browning processes after cold exposure.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Subcutaneous adipose tissue depots experience profound hyperbolic browning processes following cold exposure.\",\n  \"syntactic\": \"After cold exposure, extensive browning processes occur in subcutaneous fat depots.\",\n  \"both\": \"Following cold exposure, subcutaneous adipose tissue depots undergo significant hyperbolic browning processes.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Subcutaneous fat storage sites undergo considerable thermogenic transformations following exposure to cold temperatures.\",\n  \"syntactic\": \"Cold exposure triggers extensive browning processes in subcutaneous fat depots.\",\n  \"both\": \"Following exposure to cold temperatures, subcutaneous fat storage sites undergo considerable thermogenic transformations.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Subcutaneous fat depots experience extensive browning processes following cold exposure.\",\n  \"syntactic\": \"Cold exposure triggers extensive browning processes in subcutaneous fat depots.\",\n  \"both\": \"Following cold exposure, subcutaneous fat depots undergo extensive browning processes.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Subcutaneous adipose tissue depots experience profound hyperbolic browning processes following cold exposure.",
+   "syntactic": "After cold exposure, extensive browning processes occur in subcutaneous fat depots.",
+   "both": "Following cold exposure, subcutaneous adipose tissue depots undergo significant hyperbolic browning processes."
+  },
+  {
+   "lexical": "Subcutaneous fat storage sites undergo considerable thermogenic transformations following exposure to cold temperatures.",
+   "syntactic": "Cold exposure triggers extensive browning processes in subcutaneous fat depots.",
+   "both": "Following exposure to cold temperatures, subcutaneous fat storage sites undergo considerable thermogenic transformations."
+  },
+  {
+   "lexical": "Subcutaneous fat depots experience extensive browning processes following cold exposure.",
+   "syntactic": "Cold exposure triggers extensive browning processes in subcutaneous fat depots.",
+   "both": "Following cold exposure, subcutaneous fat depots undergo extensive browning processes."
+  }
+ ],
+ "parsed": {
+  "lexical": "Subcutaneous adipose tissue depots experience profound hyperbolic browning processes following cold exposure.",
+  "syntactic": "After cold exposure, extensive browning processes occur in subcutaneous fat depots.",
+  "both": "Following cold exposure, subcutaneous adipose tissue depots undergo significant hyperbolic browning processes."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T11:07:48"
+}

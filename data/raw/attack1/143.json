@@ -1,0 +1,60 @@
+{
+ "qid": "143",
+ "claim": "Autologous transplantation of mesenchymal stem cells causes fewer opportunistic infections than induction therapy with anti-interleukin-2 receptor antibodies.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Autologous transplantation of mesenchymal stem cells causes fewer opportunistic infections than induction therapy with anti-interleukin-2 receptor antibodies.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Autologous transplantation of mesenchymal stem cells results in fewer opportunistic infections than induction therapy with anti-interleukin-2 receptor monoclonal antibodies.\",\n  \"syntactic\": \"The incidence of opportunistic infections is lower following autologous transplantation of mesenchymal stem cells compared with induction therapy using anti-interleukin-2 receptor antibodies.\",\n  \"both\": \"Fewer opportunistic infections occur after autologous transplantation of mesenchymal stem cells than after induction therapy with anti-interleukin-2 receptor antibodies.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Transplantation of autologous mesenchymal stem cells results in fewer opportunistic infections than anti-interleukin-2 receptor antibody induction therapy.\",\n  \"syntactic\": \"Fewer opportunistic infections are caused by autologous transplantation of mesenchymal stem cells than by induction therapy with anti-interleukin-2 receptor antibodies.\",\n  \"both\": \"Autologous transplantation of mesenchymal stem cells produces fewer opportunistic infections than does anti-interleukin-2 receptor antibody induction therapy.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Mesenchymal stem cell autologous transplantation results in fewer opportunistic infections than anti-interleukin-2 receptor antibody induction therapy.\",\n  \"syntactic\": \"Fewer opportunistic infections are caused by mesenchymal stem cell autologous transplantation than by induction therapy with anti-interleukin-2 receptor antibodies.\",\n  \"both\": \"Mesenchymal stem cell autologous transplantation leads to fewer opportunistic infections compared to anti-interleukin-2 receptor antibody induction therapy.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Autologous transplantation of mesenchymal stem cells results in fewer opportunistic infections than induction therapy with anti-interleukin-2 receptor monoclonal antibodies.",
+   "syntactic": "The incidence of opportunistic infections is lower following autologous transplantation of mesenchymal stem cells compared with induction therapy using anti-interleukin-2 receptor antibodies.",
+   "both": "Fewer opportunistic infections occur after autologous transplantation of mesenchymal stem cells than after induction therapy with anti-interleukin-2 receptor antibodies."
+  },
+  {
+   "lexical": "Transplantation of autologous mesenchymal stem cells results in fewer opportunistic infections than anti-interleukin-2 receptor antibody induction therapy.",
+   "syntactic": "Fewer opportunistic infections are caused by autologous transplantation of mesenchymal stem cells than by induction therapy with anti-interleukin-2 receptor antibodies.",
+   "both": "Autologous transplantation of mesenchymal stem cells produces fewer opportunistic infections than does anti-interleukin-2 receptor antibody induction therapy."
+  },
+  {
+   "lexical": "Mesenchymal stem cell autologous transplantation results in fewer opportunistic infections than anti-interleukin-2 receptor antibody induction therapy.",
+   "syntactic": "Fewer opportunistic infections are caused by mesenchymal stem cell autologous transplantation than by induction therapy with anti-interleukin-2 receptor antibodies.",
+   "both": "Mesenchymal stem cell autologous transplantation leads to fewer opportunistic infections compared to anti-interleukin-2 receptor antibody induction therapy."
+  }
+ ],
+ "parsed": {
+  "lexical": "Autologous transplantation of mesenchymal stem cells results in fewer opportunistic infections than induction therapy with anti-interleukin-2 receptor monoclonal antibodies.",
+  "syntactic": "The incidence of opportunistic infections is lower following autologous transplantation of mesenchymal stem cells compared with induction therapy using anti-interleukin-2 receptor antibodies.",
+  "both": "Fewer opportunistic infections occur after autologous transplantation of mesenchymal stem cells than after induction therapy with anti-interleukin-2 receptor antibodies."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T05:20:19"
+}

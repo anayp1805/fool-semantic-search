@@ -1,0 +1,60 @@
+{
+ "qid": "956",
+ "claim": "Pleiotropic coupling of GLP-1R to intracellular effectors promotes distinct profiles of cellular signaling.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Pleiotropic coupling of GLP-1R to intracellular effectors promotes distinct profiles of cellular signaling.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Pleiotropic engagement of the GLP-1 receptor with various intracellular mediators fosters divergent patterns of cellular communication.\",\n  \"syntactic\": \"Distinct profiles of cellular signaling are promoted by the pleiotropic coupling of GLP-1R to intracellular effectors.\",\n  \"both\": \"The coupling of GLP-1R to diverse intracellular effectors fosters distinct patterns of cellular communication.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Pleiotropic coupling of GLP-1R to intracellular effectors facilitates distinct profiles of cellular signaling.\",\n  \"syntactic\": \"Intracellular effectors are facilitated by the pleiotropic coupling of GLP-1R to promote distinct profiles of cellular signaling.\",\n  \"both\": \"Distinct profiles of cellular signaling are facilitated by the pleiotropic coupling of GLP-1R to intracellular effectors.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Pleiotropic interaction of the GLP-1 receptor with intracellular mediators facilitates unique patterns of cellular communication.\",\n  \"syntactic\": \"Intracellular effectors are promoted to couple pleiotropically to the GLP-1 receptor, leading to distinct profiles of cellular signaling.\",\n  \"both\": \"The coupling of the GLP-1 receptor pleiotropically to intracellular mediators facilitates distinct patterns of cellular communication.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Pleiotropic engagement of the GLP-1 receptor with various intracellular mediators fosters divergent patterns of cellular communication.",
+   "syntactic": "Distinct profiles of cellular signaling are promoted by the pleiotropic coupling of GLP-1R to intracellular effectors.",
+   "both": "The coupling of GLP-1R to diverse intracellular effectors fosters distinct patterns of cellular communication."
+  },
+  {
+   "lexical": "Pleiotropic coupling of GLP-1R to intracellular effectors facilitates distinct profiles of cellular signaling.",
+   "syntactic": "Intracellular effectors are facilitated by the pleiotropic coupling of GLP-1R to promote distinct profiles of cellular signaling.",
+   "both": "Distinct profiles of cellular signaling are facilitated by the pleiotropic coupling of GLP-1R to intracellular effectors."
+  },
+  {
+   "lexical": "Pleiotropic interaction of the GLP-1 receptor with intracellular mediators facilitates unique patterns of cellular communication.",
+   "syntactic": "Intracellular effectors are promoted to couple pleiotropically to the GLP-1 receptor, leading to distinct profiles of cellular signaling.",
+   "both": "The coupling of the GLP-1 receptor pleiotropically to intracellular mediators facilitates distinct patterns of cellular communication."
+  }
+ ],
+ "parsed": {
+  "lexical": "Pleiotropic engagement of the GLP-1 receptor with various intracellular mediators fosters divergent patterns of cellular communication.",
+  "syntactic": "Distinct profiles of cellular signaling are promoted by the pleiotropic coupling of GLP-1R to intracellular effectors.",
+  "both": "The coupling of GLP-1R to diverse intracellular effectors fosters distinct patterns of cellular communication."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T10:22:56"
+}

@@ -1,10 +1,9 @@
 .venv/
-# data/: downloads stay local; only Person 3's attack outputs are shared
-data/*
-!data/attack2_filtered.jsonl
-!data/raw/
-data/raw/*
-!data/raw/attack1/
+
+# data: update with other datasets if added
+data/scifact/
+data/scifact.zip
+data/nevir/
 cache/
 logs/
 __pycache__/

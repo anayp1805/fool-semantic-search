@@ -1,0 +1,60 @@
+{
+ "qid": "137",
+ "claim": "Asymptomatic visual impairment screening in elderly populations does not lead to improved vision.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Asymptomatic visual impairment screening in elderly populations does not lead to improved vision.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Screening for undiagnosed visual impairment in elderly populations does not result in enhanced eyesight.\",\n  \"syntactic\": \"Elderly populations that undergo asymptomatic visual impairment screening do not experience improved vision.\",\n  \"both\": \"The process of screening for undiagnosed visual impairment in elderly populations does not yield enhanced eyesight.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Asymptomatic visual impairment screenings in elderly populations do not result in enhanced vision.\",\n  \"syntactic\": \"The elderly populations who undergo asymptomatic visual impairment screenings do not experience improved vision.\",\n  \"both\": \"Elderly populations who undergo asymptomatic visual impairment screenings do not experience enhanced vision.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Asymptomatic visual impairment screening in older populations does not result in enhanced eyesight.\",\n  \"syntactic\": \"Elderly populations who undergo asymptomatic visual impairment screening do not experience improved vision.\",\n  \"both\": \"The result of asymptomatic visual impairment screening in older populations is not better vision.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Screening for undiagnosed visual impairment in elderly populations does not result in enhanced eyesight.",
+   "syntactic": "Elderly populations that undergo asymptomatic visual impairment screening do not experience improved vision.",
+   "both": "The process of screening for undiagnosed visual impairment in elderly populations does not yield enhanced eyesight."
+  },
+  {
+   "lexical": "Asymptomatic visual impairment screenings in elderly populations do not result in enhanced vision.",
+   "syntactic": "The elderly populations who undergo asymptomatic visual impairment screenings do not experience improved vision.",
+   "both": "Elderly populations who undergo asymptomatic visual impairment screenings do not experience enhanced vision."
+  },
+  {
+   "lexical": "Asymptomatic visual impairment screening in older populations does not result in enhanced eyesight.",
+   "syntactic": "Elderly populations who undergo asymptomatic visual impairment screening do not experience improved vision.",
+   "both": "The result of asymptomatic visual impairment screening in older populations is not better vision."
+  }
+ ],
+ "parsed": {
+  "lexical": "Screening for undiagnosed visual impairment in elderly populations does not result in enhanced eyesight.",
+  "syntactic": "Elderly populations that undergo asymptomatic visual impairment screening do not experience improved vision.",
+  "both": "The process of screening for undiagnosed visual impairment in elderly populations does not yield enhanced eyesight."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T05:13:46"
+}

@@ -1,0 +1,60 @@
+{
+ "qid": "437",
+ "claim": "Functional consequences of genomic alterations due to Myelodysplastic syndrome (MDS) are poorly understood due to the lack of an animal model.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Functional consequences of genomic alterations due to Myelodysplastic syndrome (MDS) are poorly understood due to the lack of an animal model.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The functional outcomes resulting from genetic modifications caused by Myelodysplastic syndrome are obscure because of the absence of an animal model.\",\n  \"syntactic\": \"The lack of an animal model has led to a poor understanding of the functional consequences of genomic alterations due to Myelodysplastic syndrome.\",\n  \"both\": \"Due to the absence of an animal model, the functional effects of genomic changes caused by Myelodysplastic syndrome are not well understood.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The functional outcomes of genetic mutations resulting from Myelodysplastic syndrome are not well understood due to the absence of an animal model.\",\n  \"syntactic\": \"Because of the absence of an animal model, the functional consequences of genetic mutations caused by Myelodysplastic syndrome are poorly understood.\",\n  \"both\": \"The lack of an animal model hampers understanding of the functional effects of genetic mutations caused by Myelodysplastic syndrome.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The functional effects of genetic mutations caused by Myelodysplastic syndrome (MDS) are not well comprehended because of the absence of a suitable animal model.\",\n  \"syntactic\": \"The animal model lacking, the functional consequences of genomic changes resulting from Myelodysplastic syndrome (MDS) are not well understood.\",\n  \"both\": \"Because of the absence of an animal model, the functional effects of genetic alterations caused by Myelodysplastic syndrome (MDS) are not well understood.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "The functional outcomes resulting from genetic modifications caused by Myelodysplastic syndrome are obscure because of the absence of an animal model.",
+   "syntactic": "The lack of an animal model has led to a poor understanding of the functional consequences of genomic alterations due to Myelodysplastic syndrome.",
+   "both": "Due to the absence of an animal model, the functional effects of genomic changes caused by Myelodysplastic syndrome are not well understood."
+  },
+  {
+   "lexical": "The functional outcomes of genetic mutations resulting from Myelodysplastic syndrome are not well understood due to the absence of an animal model.",
+   "syntactic": "Because of the absence of an animal model, the functional consequences of genetic mutations caused by Myelodysplastic syndrome are poorly understood.",
+   "both": "The lack of an animal model hampers understanding of the functional effects of genetic mutations caused by Myelodysplastic syndrome."
+  },
+  {
+   "lexical": "The functional effects of genetic mutations caused by Myelodysplastic syndrome (MDS) are not well comprehended because of the absence of a suitable animal model.",
+   "syntactic": "The animal model lacking, the functional consequences of genomic changes resulting from Myelodysplastic syndrome (MDS) are not well understood.",
+   "both": "Because of the absence of an animal model, the functional effects of genetic alterations caused by Myelodysplastic syndrome (MDS) are not well understood."
+  }
+ ],
+ "parsed": {
+  "lexical": "The functional outcomes resulting from genetic modifications caused by Myelodysplastic syndrome are obscure because of the absence of an animal model.",
+  "syntactic": "The lack of an animal model has led to a poor understanding of the functional consequences of genomic alterations due to Myelodysplastic syndrome.",
+  "both": "Due to the absence of an animal model, the functional effects of genomic changes caused by Myelodysplastic syndrome are not well understood."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T06:56:26"
+}
