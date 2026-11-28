@@ -7,6 +7,7 @@
 
 Conditions (each is used only if its file exists in data/):
   attack1          data/attack1.jsonl          same meaning, different words
+  attack1_pilot    data/attack1_pilot.jsonl    20-claim Attack 1 pilot (used until the full file exists)
   attack2          data/attack2.jsonl          same words, different meaning
   rewrite_clean    data/rewrite_clean.jsonl    clean claims after query rewriting
   rewrite_attack1  data/rewrite_attack1.jsonl  Attack 1 after query rewriting
@@ -37,7 +38,7 @@ from src.common import DATA, RESULTS, RUNS, load_scifact, set_seed  # noqa: E402
 from src.evaluate import bootstrap_ci, evaluate, paired_bootstrap, per_query_scores  # noqa: E402
 from src.systems import ALL_SYSTEMS, get_system  # noqa: E402
 
-CONDITIONS = ["attack1", "attack2", "rewrite_clean", "rewrite_attack1", "rewrite_attack2"]
+CONDITIONS = ["attack1", "attack1_pilot", "attack2", "rewrite_clean", "rewrite_attack1", "rewrite_attack2"]
 
 
 def labels_hold(edit_type):
@@ -135,6 +136,9 @@ def main():
     rw_clean, rw_clean_ndcg = {}, {}  # system -> {claim id: ranking / nDCG@10} for rewritten clean claims
     for cond in args.conditions:
         path = DATA / f"{cond}.jsonl"
+        if cond == "attack1_pilot" and (DATA / "attack1.jsonl").exists():
+            print("skip attack1_pilot: the full attack1.jsonl is available", flush=True)
+            continue
         if not path.exists():
             print(f"skip {cond}: {path.name} not found", flush=True)
             continue
@@ -150,7 +154,7 @@ def main():
             if cond == "rewrite_clean":
                 rw_clean[name] = {meta[a]["qid"]: run[a] for a in meta}
                 rw_clean_ndcg[name] = per_query_scores(rw_clean[name], test_qrels)["ndcg@10"]
-            if cond in ("attack1", "attack2"):
+            if cond.startswith("attack"):
                 ref_run, ref_ndcg = clean[name], clean_pq[name]["ndcg@10"]
             elif cond.startswith("rewrite_attack") and name in rw_clean:
                 ref_run, ref_ndcg = rw_clean[name], rw_clean_ndcg[name]
