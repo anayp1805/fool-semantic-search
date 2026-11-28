@@ -1,0 +1,60 @@
+{
+ "qid": "1395",
+ "claim": "p16INK4A accumulation is  linked to an abnormal wound response caused by the microinvasive step of advanced Oral Potentially Malignant Lesions (OPMLs).",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: p16INK4A accumulation is  linked to an abnormal wound response caused by the microinvasive step of advanced Oral Potentially Malignant Lesions (OPMLs).\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"p16INK4A accumulation is associated with an aberrant wound response triggered by the microinvasive phase of advanced Oral Potentially Malignant Lesions (OPMLs).\",\n  \"syntactic\": \"The microinvasive step of advanced Oral Potentially Malignant Lesions (OPMLs) leads to an abnormal wound response, which is linked to p16INK4A accumulation.\",\n  \"both\": \"The microinvasive phase of advanced Oral Potentially Malignant Lesions (OPMLs) triggers an aberrant wound response, which is associated with p16INK4A accumulation.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The accumulation of p16INK4A is associated with an irregular wound response resulting from the microinvasive phase of advanced Oral Potentially Malignant Lesions (OPMLs).\",\n  \"syntactic\": \"The microinvasive step of advanced Oral Potentially Malignant Lesions (OPMLs) causes an abnormal wound response that is linked to p16INK4A accumulation.\",\n  \"both\": \"The microinvasive phase of advanced Oral Potentially Malignant Lesions (OPMLs) results in an irregular wound response that is associated with p16INK4A accumulation.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"p16INK4A accumulation is associated with an aberrant wound response resulting from the microinvasive phase of advanced Oral Potentially Malignant Lesions (OPMLs).\",\n  \"syntactic\": \"The microinvasive step of advanced Oral Potentially Malignant Lesions (OPMLs) leads to an abnormal wound response, which is linked to p16INK4A accumulation.\",\n  \"both\": \"Advanced Oral Potentially Malignant Lesions (OPMLs) with a microinvasive phase exhibit an aberrant wound response that is associated with the accumulation of p16INK4A.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "p16INK4A accumulation is associated with an aberrant wound response triggered by the microinvasive phase of advanced Oral Potentially Malignant Lesions (OPMLs).",
+   "syntactic": "The microinvasive step of advanced Oral Potentially Malignant Lesions (OPMLs) leads to an abnormal wound response, which is linked to p16INK4A accumulation.",
+   "both": "The microinvasive phase of advanced Oral Potentially Malignant Lesions (OPMLs) triggers an aberrant wound response, which is associated with p16INK4A accumulation."
+  },
+  {
+   "lexical": "The accumulation of p16INK4A is associated with an irregular wound response resulting from the microinvasive phase of advanced Oral Potentially Malignant Lesions (OPMLs).",
+   "syntactic": "The microinvasive step of advanced Oral Potentially Malignant Lesions (OPMLs) causes an abnormal wound response that is linked to p16INK4A accumulation.",
+   "both": "The microinvasive phase of advanced Oral Potentially Malignant Lesions (OPMLs) results in an irregular wound response that is associated with p16INK4A accumulation."
+  },
+  {
+   "lexical": "p16INK4A accumulation is associated with an aberrant wound response resulting from the microinvasive phase of advanced Oral Potentially Malignant Lesions (OPMLs).",
+   "syntactic": "The microinvasive step of advanced Oral Potentially Malignant Lesions (OPMLs) leads to an abnormal wound response, which is linked to p16INK4A accumulation.",
+   "both": "Advanced Oral Potentially Malignant Lesions (OPMLs) with a microinvasive phase exhibit an aberrant wound response that is associated with the accumulation of p16INK4A."
+  }
+ ],
+ "parsed": {
+  "lexical": "p16INK4A accumulation is associated with an aberrant wound response triggered by the microinvasive phase of advanced Oral Potentially Malignant Lesions (OPMLs).",
+  "syntactic": "The microinvasive step of advanced Oral Potentially Malignant Lesions (OPMLs) leads to an abnormal wound response, which is linked to p16INK4A accumulation.",
+  "both": "The microinvasive phase of advanced Oral Potentially Malignant Lesions (OPMLs) triggers an aberrant wound response, which is associated with p16INK4A accumulation."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T13:11:05"
+}

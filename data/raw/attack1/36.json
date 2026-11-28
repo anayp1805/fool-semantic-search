@@ -1,0 +1,60 @@
+{
+ "qid": "36",
+ "claim": "A deficiency of vitamin B12 increases blood levels of homocysteine.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: A deficiency of vitamin B12 increases blood levels of homocysteine.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"A lack of vitamin B12 elevates blood concentrations of homocysteine.\",\n  \"syntactic\": \"The blood levels of homocysteine are elevated by a deficiency of vitamin B12.\",\n  \"both\": \"A deficiency of vitamin B12 causes an elevation in blood levels of homocysteine.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"A lack of vitamin B12 raises blood levels of homocysteine.\",\n  \"syntactic\": \"The blood levels of homocysteine are increased by a deficiency of vitamin B12.\",\n  \"both\": \"A deficiency of vitamin B12 results in increased blood levels of homocysteine.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"A lack of vitamin B12 elevates blood concentrations of homocysteine.\",\n  \"syntactic\": \"Vitamin B12 deficiency leads to elevated blood levels of homocysteine.\",\n  \"both\": \"A deficiency of vitamin B12 results in elevated blood concentrations of homocysteine.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "A lack of vitamin B12 elevates blood concentrations of homocysteine.",
+   "syntactic": "The blood levels of homocysteine are elevated by a deficiency of vitamin B12.",
+   "both": "A deficiency of vitamin B12 causes an elevation in blood levels of homocysteine."
+  },
+  {
+   "lexical": "A lack of vitamin B12 raises blood levels of homocysteine.",
+   "syntactic": "The blood levels of homocysteine are increased by a deficiency of vitamin B12.",
+   "both": "A deficiency of vitamin B12 results in increased blood levels of homocysteine."
+  },
+  {
+   "lexical": "A lack of vitamin B12 elevates blood concentrations of homocysteine.",
+   "syntactic": "Vitamin B12 deficiency leads to elevated blood levels of homocysteine.",
+   "both": "A deficiency of vitamin B12 results in elevated blood concentrations of homocysteine."
+  }
+ ],
+ "parsed": {
+  "lexical": "A lack of vitamin B12 elevates blood concentrations of homocysteine.",
+  "syntactic": "The blood levels of homocysteine are elevated by a deficiency of vitamin B12.",
+  "both": "A deficiency of vitamin B12 causes an elevation in blood levels of homocysteine."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.23.0"
+ },
+ "created": "2026-11-14T00:27:47"
+}

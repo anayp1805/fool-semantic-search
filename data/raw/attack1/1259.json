@@ -1,0 +1,60 @@
+{
+ "qid": "1259",
+ "claim": "The relationship between a breast cancer patient's capacity to metabolize tamoxifen and treatment outcome is dependent on the patient's genetic make-up.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: The relationship between a breast cancer patient's capacity to metabolize tamoxifen and treatment outcome is dependent on the patient's genetic make-up.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The connection between a breast cancer patient's ability to break down tamoxifen and treatment results hinges on the patient's genetic profile.\",\n  \"syntactic\": \"Treatment outcome for a breast cancer patient is contingent on the patient's genetic constitution, which influences the capacity to metabolize tamoxifen.\",\n  \"both\": \"The ability of a breast cancer patient to metabolize tamoxifen is contingent upon the patient's genetic makeup, which affects treatment outcome.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The association between a breast cancer patient's ability to metabolize tamoxifen and treatment outcome is contingent upon the patient's genetic constitution.\",\n  \"syntactic\": \"Treatment outcome for breast cancer patients is contingent on the patient's genetic makeup, which determines their capacity to metabolize tamoxifen.\",\n  \"both\": \"A breast cancer patient's capacity to metabolize tamoxifen and the outcome of their treatment is dependent on their genetic characteristics.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The connection between a breast cancer patient's ability to metabolize tamoxifen and treatment outcome hinges on the patient's genetic composition.\",\n  \"syntactic\": \"Treatment outcome for breast cancer patients is contingent upon the patient's genetic makeup in terms of tamoxifen metabolism.\",\n  \"both\": \"Breast cancer treatment outcome is contingent upon the patient's genetic composition in terms of their ability to metabolize tamoxifen.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "The connection between a breast cancer patient's ability to break down tamoxifen and treatment results hinges on the patient's genetic profile.",
+   "syntactic": "Treatment outcome for a breast cancer patient is contingent on the patient's genetic constitution, which influences the capacity to metabolize tamoxifen.",
+   "both": "The ability of a breast cancer patient to metabolize tamoxifen is contingent upon the patient's genetic makeup, which affects treatment outcome."
+  },
+  {
+   "lexical": "The association between a breast cancer patient's ability to metabolize tamoxifen and treatment outcome is contingent upon the patient's genetic constitution.",
+   "syntactic": "Treatment outcome for breast cancer patients is contingent on the patient's genetic makeup, which determines their capacity to metabolize tamoxifen.",
+   "both": "A breast cancer patient's capacity to metabolize tamoxifen and the outcome of their treatment is dependent on their genetic characteristics."
+  },
+  {
+   "lexical": "The connection between a breast cancer patient's ability to metabolize tamoxifen and treatment outcome hinges on the patient's genetic composition.",
+   "syntactic": "Treatment outcome for breast cancer patients is contingent upon the patient's genetic makeup in terms of tamoxifen metabolism.",
+   "both": "Breast cancer treatment outcome is contingent upon the patient's genetic composition in terms of their ability to metabolize tamoxifen."
+  }
+ ],
+ "parsed": {
+  "lexical": "The connection between a breast cancer patient's ability to break down tamoxifen and treatment results hinges on the patient's genetic profile.",
+  "syntactic": "Treatment outcome for a breast cancer patient is contingent on the patient's genetic constitution, which influences the capacity to metabolize tamoxifen.",
+  "both": "The ability of a breast cancer patient to metabolize tamoxifen is contingent upon the patient's genetic makeup, which affects treatment outcome."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T12:05:54"
+}

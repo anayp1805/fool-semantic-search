@@ -1,0 +1,60 @@
+{
+ "qid": "54",
+ "claim": "AMP-activated protein kinase (AMPK) activation increases inflammation-related fibrosis in the lungs.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: AMP-activated protein kinase (AMPK) activation increases inflammation-related fibrosis in the lungs.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"AMPK activation escalates inflammation-related fibrosis in the lungs.\",\n  \"syntactic\": \"Activation of AMPK increases inflammation-related fibrosis in the lungs.\",\n  \"both\": \"The activation of AMPK leads to an escalation of inflammation-related fibrosis in the lungs.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"AMPK activation boosts inflammation-linked fibrosis in the lungs.\",\n  \"syntactic\": \"The lungs experience increased inflammation-related fibrosis due to AMPK activation.\",\n  \"both\": \"Lung fibrosis linked to inflammation is heightened by AMPK activation.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"AMPK activation boosts inflammation-related fibrosis in the lungs.\",\n  \"syntactic\": \"The lungs experience increased inflammation-related fibrosis due to AMPK activation.\",\n  \"both\": \"AMPK activation leads to an increase in inflammation-related fibrosis in the lungs.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "AMPK activation escalates inflammation-related fibrosis in the lungs.",
+   "syntactic": "Activation of AMPK increases inflammation-related fibrosis in the lungs.",
+   "both": "The activation of AMPK leads to an escalation of inflammation-related fibrosis in the lungs."
+  },
+  {
+   "lexical": "AMPK activation boosts inflammation-linked fibrosis in the lungs.",
+   "syntactic": "The lungs experience increased inflammation-related fibrosis due to AMPK activation.",
+   "both": "Lung fibrosis linked to inflammation is heightened by AMPK activation."
+  },
+  {
+   "lexical": "AMPK activation boosts inflammation-related fibrosis in the lungs.",
+   "syntactic": "The lungs experience increased inflammation-related fibrosis due to AMPK activation.",
+   "both": "AMPK activation leads to an increase in inflammation-related fibrosis in the lungs."
+  }
+ ],
+ "parsed": {
+  "lexical": "AMPK activation escalates inflammation-related fibrosis in the lungs.",
+  "syntactic": "Activation of AMPK increases inflammation-related fibrosis in the lungs.",
+  "both": "The activation of AMPK leads to an escalation of inflammation-related fibrosis in the lungs."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.23.0"
+ },
+ "created": "2026-11-14T00:28:08"
+}

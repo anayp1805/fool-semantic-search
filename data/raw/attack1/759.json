@@ -1,0 +1,60 @@
+{
+ "qid": "759",
+ "claim": "Mathematical models predict that using Artemisinin-based combination therapy over nongametocytocidal drugs have a dramatic impact in reducing malaria transmission.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Mathematical models predict that using Artemisinin-based combination therapy over nongametocytocidal drugs have a dramatic impact in reducing malaria transmission.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Computational models forecast that employing Artemisinin-based combination therapy over nongametocytocidal medications has a significant effect in decreasing malaria transmission.\",\n  \"syntactic\": \"Malaria transmission is dramatically decreased by the use of Artemisinin-based combination therapy over nongametocytocidal drugs, according to mathematical models.\",\n  \"both\": \"Artemisinin-based combination therapy has a considerable impact in lowering malaria transmission when used instead of nongametocytocidal medications, according to computational models.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Artemisinin-based combination therapy surpasses nongametocytocidal drugs in predicting a substantial effect on decreasing malaria transmission.\",\n  \"syntactic\": \"The impact on reducing malaria transmission is dramatic when using Artemisinin-based combination therapy over nongametocytocidal drugs, as predicted by mathematical models.\",\n  \"both\": \"Mathematical models forecast a significant effect of employing Artemisinin-based combination therapy instead of nongametocytocidal drugs on curtailing malaria transmission.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Mathematical models forecast that employing Artemisinin-based combination therapy surpasses nongametocytocidal drugs in having a dramatic effect on curtailing malaria transmission.\",\n  \"syntactic\": \"Artemisinin-based combination therapy has a more dramatic effect on curtailing malaria transmission than do nongametocytocidal drugs, as predicted by mathematical models.\",\n  \"both\": \"Mathematical models forecast that employing Artemisinin-based combination therapy rather than nongametocytocidal drugs has a dramatic impact on reducing malaria transmission.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Computational models forecast that employing Artemisinin-based combination therapy over nongametocytocidal medications has a significant effect in decreasing malaria transmission.",
+   "syntactic": "Malaria transmission is dramatically decreased by the use of Artemisinin-based combination therapy over nongametocytocidal drugs, according to mathematical models.",
+   "both": "Artemisinin-based combination therapy has a considerable impact in lowering malaria transmission when used instead of nongametocytocidal medications, according to computational models."
+  },
+  {
+   "lexical": "Artemisinin-based combination therapy surpasses nongametocytocidal drugs in predicting a substantial effect on decreasing malaria transmission.",
+   "syntactic": "The impact on reducing malaria transmission is dramatic when using Artemisinin-based combination therapy over nongametocytocidal drugs, as predicted by mathematical models.",
+   "both": "Mathematical models forecast a significant effect of employing Artemisinin-based combination therapy instead of nongametocytocidal drugs on curtailing malaria transmission."
+  },
+  {
+   "lexical": "Mathematical models forecast that employing Artemisinin-based combination therapy surpasses nongametocytocidal drugs in having a dramatic effect on curtailing malaria transmission.",
+   "syntactic": "Artemisinin-based combination therapy has a more dramatic effect on curtailing malaria transmission than do nongametocytocidal drugs, as predicted by mathematical models.",
+   "both": "Mathematical models forecast that employing Artemisinin-based combination therapy rather than nongametocytocidal drugs has a dramatic impact on reducing malaria transmission."
+  }
+ ],
+ "parsed": {
+  "lexical": "Computational models forecast that employing Artemisinin-based combination therapy over nongametocytocidal medications has a significant effect in decreasing malaria transmission.",
+  "syntactic": "Malaria transmission is dramatically decreased by the use of Artemisinin-based combination therapy over nongametocytocidal drugs, according to mathematical models.",
+  "both": "Artemisinin-based combination therapy has a considerable impact in lowering malaria transmission when used instead of nongametocytocidal medications, according to computational models."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T09:09:10"
+}

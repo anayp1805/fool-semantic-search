@@ -1,0 +1,60 @@
+{
+ "qid": "1337",
+ "claim": "Ubiquitin ligase UBC13 generates a K63-linked polyubiquitin moiety at PCNA K164.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Ubiquitin ligase UBC13 generates a K63-linked polyubiquitin moiety at PCNA K164.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Ubiquitin ligase UBC13 produces a K63-linked polyubiquitin component at PCNA K164.\",\n  \"syntactic\": \"PCNA K164 is modified with a K63-linked polyubiquitin moiety by ubiquitin ligase UBC13.\",\n  \"both\": \"Ubiquitin ligase UBC13 is responsible for adding a K63-linked polyubiquitin component to PCNA K164.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Ubiquitin ligase UBC13 produces a K63-linked polyubiquitin component at the PCNA K164 site.\",\n  \"syntactic\": \"PCNA K164 is targeted by UBC13 for the generation of a K63-linked polyubiquitin moiety.\",\n  \"both\": \"The K63-linked polyubiquitin moiety is generated at PCNA K164 by the ubiquitin ligase UBC13.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The ubiquitin ligase UBC13 produces a K63-linked polyubiquitin moiety at the K164 site of PCNA.\",\n  \"syntactic\": \"PCNA K164 is a site where the ubiquitin ligase UBC13 generates a K63-linked polyubiquitin moiety.\",\n  \"both\": \"At the K164 site of PCNA, a K63-linked polyubiquitin moiety is produced by the ubiquitin ligase UBC13.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Ubiquitin ligase UBC13 produces a K63-linked polyubiquitin component at PCNA K164.",
+   "syntactic": "PCNA K164 is modified with a K63-linked polyubiquitin moiety by ubiquitin ligase UBC13.",
+   "both": "Ubiquitin ligase UBC13 is responsible for adding a K63-linked polyubiquitin component to PCNA K164."
+  },
+  {
+   "lexical": "Ubiquitin ligase UBC13 produces a K63-linked polyubiquitin component at the PCNA K164 site.",
+   "syntactic": "PCNA K164 is targeted by UBC13 for the generation of a K63-linked polyubiquitin moiety.",
+   "both": "The K63-linked polyubiquitin moiety is generated at PCNA K164 by the ubiquitin ligase UBC13."
+  },
+  {
+   "lexical": "The ubiquitin ligase UBC13 produces a K63-linked polyubiquitin moiety at the K164 site of PCNA.",
+   "syntactic": "PCNA K164 is a site where the ubiquitin ligase UBC13 generates a K63-linked polyubiquitin moiety.",
+   "both": "At the K164 site of PCNA, a K63-linked polyubiquitin moiety is produced by the ubiquitin ligase UBC13."
+  }
+ ],
+ "parsed": {
+  "lexical": "Ubiquitin ligase UBC13 produces a K63-linked polyubiquitin component at PCNA K164.",
+  "syntactic": "PCNA K164 is modified with a K63-linked polyubiquitin moiety by ubiquitin ligase UBC13.",
+  "both": "Ubiquitin ligase UBC13 is responsible for adding a K63-linked polyubiquitin component to PCNA K164."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T12:47:43"
+}

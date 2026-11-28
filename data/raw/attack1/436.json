@@ -1,0 +1,60 @@
+{
+ "qid": "436",
+ "claim": "Free histones are degraded by a Rad53-dependent mechanism once DNA has been replicated.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Free histones are degraded by a Rad53-dependent mechanism once DNA has been replicated.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Free histones are broken down by a mechanism dependent on Rad53 once DNA has been replicated.\",\n  \"syntactic\": \"Once DNA has been replicated, free histones are broken down by a Rad53-dependent mechanism.\",\n  \"both\": \"A Rad53-dependent process breaks down free histones once DNA replication has occurred.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Histones that are free are broken down by a mechanism that is dependent on Rad53 after DNA replication has occurred.\",\n  \"syntactic\": \"Once DNA replication has taken place, free histones are degraded through a Rad53-dependent process.\",\n  \"both\": \"After DNA replication, histones that are free are broken down by a Rad53-dependent process.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Histones that are free are broken down by a mechanism that is dependent on Rad53 once DNA has been copied.\",\n  \"syntactic\": \"Once DNA replication has occurred, histones that are free are broken down by a mechanism dependent on Rad53.\",\n  \"both\": \"Once DNA replication has occurred, free histones are broken down by a Rad53-dependent process.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Free histones are broken down by a mechanism dependent on Rad53 once DNA has been replicated.",
+   "syntactic": "Once DNA has been replicated, free histones are broken down by a Rad53-dependent mechanism.",
+   "both": "A Rad53-dependent process breaks down free histones once DNA replication has occurred."
+  },
+  {
+   "lexical": "Histones that are free are broken down by a mechanism that is dependent on Rad53 after DNA replication has occurred.",
+   "syntactic": "Once DNA replication has taken place, free histones are degraded through a Rad53-dependent process.",
+   "both": "After DNA replication, histones that are free are broken down by a Rad53-dependent process."
+  },
+  {
+   "lexical": "Histones that are free are broken down by a mechanism that is dependent on Rad53 once DNA has been copied.",
+   "syntactic": "Once DNA replication has occurred, histones that are free are broken down by a mechanism dependent on Rad53.",
+   "both": "Once DNA replication has occurred, free histones are broken down by a Rad53-dependent process."
+  }
+ ],
+ "parsed": {
+  "lexical": "Free histones are broken down by a mechanism dependent on Rad53 once DNA has been replicated.",
+  "syntactic": "Once DNA has been replicated, free histones are broken down by a Rad53-dependent mechanism.",
+  "both": "A Rad53-dependent process breaks down free histones once DNA replication has occurred."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T06:54:03"
+}

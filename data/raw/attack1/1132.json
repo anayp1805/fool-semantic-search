@@ -1,0 +1,60 @@
+{
+ "qid": "1132",
+ "claim": "TCR/CD3 microdomains are a required to induce the immunologic synapse to activate T cells.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: TCR/CD3 microdomains are a required to induce the immunologic synapse to activate T cells.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"TCR/CD3 microdomains are essential to form the immunologic synapse that activates T cells.\",\n  \"syntactic\": \"The formation of the immunologic synapse requires TCR/CD3 microdomains to activate T cells.\",\n  \"both\": \"TCR/CD3 microdomains are necessary to create the immunologic synapse which activates T cells.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"TCR/CD3 microdomains are essential to form the immunologic synapse in order to activate T cells.\",\n  \"syntactic\": \"The formation of the immunologic synapse is required for TCR/CD3 microdomains to activate T cells.\",\n  \"both\": \"For the immunologic synapse to be formed and activate T cells, TCR/CD3 microdomains are essential.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"TCR/CD3 microdomains are essential to form the immunologic synapse that activates T cells.\",\n  \"syntactic\": \"The formation of the immunologic synapse by TCR/CD3 microdomains is required to activate T cells.\",\n  \"both\": \"TCR/CD3 microdomains are necessary to establish the immunologic synapse that triggers T cell activation.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "TCR/CD3 microdomains are essential to form the immunologic synapse that activates T cells.",
+   "syntactic": "The formation of the immunologic synapse requires TCR/CD3 microdomains to activate T cells.",
+   "both": "TCR/CD3 microdomains are necessary to create the immunologic synapse which activates T cells."
+  },
+  {
+   "lexical": "TCR/CD3 microdomains are essential to form the immunologic synapse in order to activate T cells.",
+   "syntactic": "The formation of the immunologic synapse is required for TCR/CD3 microdomains to activate T cells.",
+   "both": "For the immunologic synapse to be formed and activate T cells, TCR/CD3 microdomains are essential."
+  },
+  {
+   "lexical": "TCR/CD3 microdomains are essential to form the immunologic synapse that activates T cells.",
+   "syntactic": "The formation of the immunologic synapse by TCR/CD3 microdomains is required to activate T cells.",
+   "both": "TCR/CD3 microdomains are necessary to establish the immunologic synapse that triggers T cell activation."
+  }
+ ],
+ "parsed": {
+  "lexical": "TCR/CD3 microdomains are essential to form the immunologic synapse that activates T cells.",
+  "syntactic": "The formation of the immunologic synapse requires TCR/CD3 microdomains to activate T cells.",
+  "both": "TCR/CD3 microdomains are necessary to create the immunologic synapse which activates T cells."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T11:14:44"
+}

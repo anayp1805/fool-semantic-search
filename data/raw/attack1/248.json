@@ -1,0 +1,60 @@
+{
+ "qid": "248",
+ "claim": "Chenodeosycholic acid treatment increases whole-body energy expenditure.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Chenodeosycholic acid treatment increases whole-body energy expenditure.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Chenodeoxycholic acid therapy elevates overall bodily energy consumption.\",\n  \"syntactic\": \"The administration of chenodeoxycholic acid therapy increases the total energy expenditure of the body.\",\n  \"both\": \"The overall bodily energy consumption is elevated by the administration of chenodeoxycholic acid therapy.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Treatment with chenodeoxycholic acid increases total-body energy expenditure.\",\n  \"syntactic\": \"The whole-body energy expenditure is increased by the treatment with chenodeoxycholic acid.\",\n  \"both\": \"The total-body energy expenditure is increased by the administration of chenodeoxycholic acid.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Chenodeoxycholic acid therapy elevates total-body energy expenditure.\",\n  \"syntactic\": \"The increase in whole-body energy expenditure is caused by Chenodeoxycholic acid treatment.\",\n  \"both\": \"Chenodeoxycholic acid therapy boosts total-body energy expenditure.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Chenodeoxycholic acid therapy elevates overall bodily energy consumption.",
+   "syntactic": "The administration of chenodeoxycholic acid therapy increases the total energy expenditure of the body.",
+   "both": "The overall bodily energy consumption is elevated by the administration of chenodeoxycholic acid therapy."
+  },
+  {
+   "lexical": "Treatment with chenodeoxycholic acid increases total-body energy expenditure.",
+   "syntactic": "The whole-body energy expenditure is increased by the treatment with chenodeoxycholic acid.",
+   "both": "The total-body energy expenditure is increased by the administration of chenodeoxycholic acid."
+  },
+  {
+   "lexical": "Chenodeoxycholic acid therapy elevates total-body energy expenditure.",
+   "syntactic": "The increase in whole-body energy expenditure is caused by Chenodeoxycholic acid treatment.",
+   "both": "Chenodeoxycholic acid therapy boosts total-body energy expenditure."
+  }
+ ],
+ "parsed": {
+  "lexical": "Chenodeoxycholic acid therapy elevates overall bodily energy consumption.",
+  "syntactic": "The administration of chenodeoxycholic acid therapy increases the total energy expenditure of the body.",
+  "both": "The overall bodily energy consumption is elevated by the administration of chenodeoxycholic acid therapy."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T05:57:24"
+}

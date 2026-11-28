@@ -1,0 +1,60 @@
+{
+ "qid": "587",
+ "claim": "In transgenic mice harboring green florescent protein under the control of the Sox2 promoter, less than ten percent of the cells with green florescent colocalize with cell proliferation markers.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: In transgenic mice harboring green florescent protein under the control of the Sox2 promoter, less than ten percent of the cells with green florescent colocalize with cell proliferation markers.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"In transgenic mice expressing green fluorescent protein under the regulation of the Sox2 promoter, fewer than ten percent of the cells displaying green fluorescent protein co-localize with markers of cellular proliferation.\",\n  \"syntactic\": \"Fewer than ten percent of the cells expressing green fluorescent protein in transgenic mice co-localize with markers of cellular proliferation under the regulation of the Sox2 promoter.\",\n  \"both\": \"Under the regulation of the Sox2 promoter in transgenic mice expressing green fluorescent protein, fewer than ten percent of the cells co-localizing with markers of cellular proliferation display green fluorescent protein.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"In transgenic mice bearing green fluorescent protein under the regulation of the Sox2 promoter, fewer than ten percent of the cells displaying green fluorescent protein colocalize with cell proliferation markers.\",\n  \"syntactic\": \"Less than ten percent of the cells in transgenic mice bearing green fluorescent protein under the regulation of the Sox2 promoter colocalize with cell proliferation markers.\",\n  \"both\": \"Transgenic mice bearing green fluorescent protein under the regulation of the Sox2 promoter have cells that colocalize with cell proliferation markers in fewer than ten percent.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"In transgenic mice possessing green fluorescent protein under the regulation of the Sox2 promoter, fewer than ten percent of the cells displaying green fluorescent protein colocalize with markers of cell proliferation.\",\n  \"syntactic\": \"The cells in transgenic mice harboring green fluorescent protein under the control of the Sox2 promoter, in which green fluorescent protein colocalizes with markers of cell proliferation, are less than ten percent.\",\n  \"both\": \"Fewer than ten percent of the cells in transgenic mice possessing green fluorescent protein under the regulation of the Sox2 promoter display green fluorescent protein and colocalize with markers of cell proliferation.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "In transgenic mice expressing green fluorescent protein under the regulation of the Sox2 promoter, fewer than ten percent of the cells displaying green fluorescent protein co-localize with markers of cellular proliferation.",
+   "syntactic": "Fewer than ten percent of the cells expressing green fluorescent protein in transgenic mice co-localize with markers of cellular proliferation under the regulation of the Sox2 promoter.",
+   "both": "Under the regulation of the Sox2 promoter in transgenic mice expressing green fluorescent protein, fewer than ten percent of the cells co-localizing with markers of cellular proliferation display green fluorescent protein."
+  },
+  {
+   "lexical": "In transgenic mice bearing green fluorescent protein under the regulation of the Sox2 promoter, fewer than ten percent of the cells displaying green fluorescent protein colocalize with cell proliferation markers.",
+   "syntactic": "Less than ten percent of the cells in transgenic mice bearing green fluorescent protein under the regulation of the Sox2 promoter colocalize with cell proliferation markers.",
+   "both": "Transgenic mice bearing green fluorescent protein under the regulation of the Sox2 promoter have cells that colocalize with cell proliferation markers in fewer than ten percent."
+  },
+  {
+   "lexical": "In transgenic mice possessing green fluorescent protein under the regulation of the Sox2 promoter, fewer than ten percent of the cells displaying green fluorescent protein colocalize with markers of cell proliferation.",
+   "syntactic": "The cells in transgenic mice harboring green fluorescent protein under the control of the Sox2 promoter, in which green fluorescent protein colocalizes with markers of cell proliferation, are less than ten percent.",
+   "both": "Fewer than ten percent of the cells in transgenic mice possessing green fluorescent protein under the regulation of the Sox2 promoter display green fluorescent protein and colocalize with markers of cell proliferation."
+  }
+ ],
+ "parsed": {
+  "lexical": "In transgenic mice expressing green fluorescent protein under the regulation of the Sox2 promoter, fewer than ten percent of the cells displaying green fluorescent protein co-localize with markers of cellular proliferation.",
+  "syntactic": "Fewer than ten percent of the cells expressing green fluorescent protein in transgenic mice co-localize with markers of cellular proliferation under the regulation of the Sox2 promoter.",
+  "both": "Under the regulation of the Sox2 promoter in transgenic mice expressing green fluorescent protein, fewer than ten percent of the cells co-localizing with markers of cellular proliferation display green fluorescent protein."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T08:05:43"
+}
