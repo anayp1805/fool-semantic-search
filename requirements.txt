@@ -8,3 +8,4 @@ datasets
 bm25s
 PyStemmer
 pytest
+matplotlib
