@@ -1,0 +1,10 @@
+attack,type,checked,passed,pass_rate,dropped,rule
+attack1,lexical,179,157,0.8771,22,keep if entailment both ways and same negation
+attack1,syntactic,300,274,0.9133,26,keep if entailment both ways and same negation
+attack1,both,182,160,0.8791,22,keep if entailment both ways and same negation
+attack1,all,661,591,0.8941,70,keep if entailment both ways and same negation
+attack2,stance_antonym,40,39,0.975,1,drop if entailment both ways (meaning did not change)
+attack2,stance_direction,128,128,1.0,0,drop if entailment both ways (meaning did not change)
+attack2,stance_negation,272,271,0.9963,1,drop if entailment both ways (meaning did not change)
+attack2,topic_swap,216,140,0.6481,76,drop if entailment both ways (meaning did not change)
+attack2,all,656,578,0.8811,78,drop if entailment both ways (meaning did not change)
