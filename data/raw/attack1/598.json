@@ -1,0 +1,60 @@
+{
+ "qid": "598",
+ "claim": "Incidence rates of cervical cancer have increased due to nationwide screening programs based primarily on cytology to detect uterine cervical cancer.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Incidence rates of cervical cancer have increased due to nationwide screening programs based primarily on cytology to detect uterine cervical cancer.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Incidence rates of cervical cancer have escalated owing to nationwide screening programs based mainly on cytological testing to identify uterine cervical cancer.\",\n  \"syntactic\": \"Nationwide screening programs based primarily on cytology to detect uterine cervical cancer have led to an increase in cervical cancer incidence rates.\",\n  \"both\": \"The implementation of nationwide screening programs based mainly on cytological testing has resulted in an escalation of cervical cancer incidence rates.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Rates of cervical cancer incidence have escalated owing to nationwide screening initiatives primarily centered on cytological analysis to identify cervical cancer of the uterus.\",\n  \"syntactic\": \"Nationwide screening programs based primarily on cytology have led to an increase in the incidence rates of cervical cancer.\",\n  \"both\": \"An escalation in cervical cancer incidence rates has resulted from nationwide screening initiatives primarily based on cytological analysis to identify cervical cancer of the uterus.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Incidence rates of cervical cancer have escalated due to nationwide screening programs primarily founded on cytology to identify uterine cervical cancer.\",\n  \"syntactic\": \"Nationwide screening programs based on cytology to detect uterine cervical cancer have led to increased incidence rates of cervical cancer.\",\n  \"both\": \"The implementation of nationwide screening programs primarily based on cytology to identify uterine cervical cancer has resulted in higher incidence rates of cervical cancer.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Incidence rates of cervical cancer have escalated owing to nationwide screening programs based mainly on cytological testing to identify uterine cervical cancer.",
+   "syntactic": "Nationwide screening programs based primarily on cytology to detect uterine cervical cancer have led to an increase in cervical cancer incidence rates.",
+   "both": "The implementation of nationwide screening programs based mainly on cytological testing has resulted in an escalation of cervical cancer incidence rates."
+  },
+  {
+   "lexical": "Rates of cervical cancer incidence have escalated owing to nationwide screening initiatives primarily centered on cytological analysis to identify cervical cancer of the uterus.",
+   "syntactic": "Nationwide screening programs based primarily on cytology have led to an increase in the incidence rates of cervical cancer.",
+   "both": "An escalation in cervical cancer incidence rates has resulted from nationwide screening initiatives primarily based on cytological analysis to identify cervical cancer of the uterus."
+  },
+  {
+   "lexical": "Incidence rates of cervical cancer have escalated due to nationwide screening programs primarily founded on cytology to identify uterine cervical cancer.",
+   "syntactic": "Nationwide screening programs based on cytology to detect uterine cervical cancer have led to increased incidence rates of cervical cancer.",
+   "both": "The implementation of nationwide screening programs primarily based on cytology to identify uterine cervical cancer has resulted in higher incidence rates of cervical cancer."
+  }
+ ],
+ "parsed": {
+  "lexical": "Incidence rates of cervical cancer have escalated owing to nationwide screening programs based mainly on cytological testing to identify uterine cervical cancer.",
+  "syntactic": "Nationwide screening programs based primarily on cytology to detect uterine cervical cancer have led to an increase in cervical cancer incidence rates.",
+  "both": "The implementation of nationwide screening programs based mainly on cytological testing has resulted in an escalation of cervical cancer incidence rates."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T08:12:20"
+}

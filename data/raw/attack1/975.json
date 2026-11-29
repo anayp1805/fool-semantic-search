@@ -1,0 +1,60 @@
+{
+ "qid": "975",
+ "claim": "Primary pro-inflammatory cytokines induce secondary pro- and anti-inflammatory mediators.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Primary pro-inflammatory cytokines induce secondary pro- and anti-inflammatory mediators.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Primary pro-inflammatory cytokines stimulate the production of secondary pro-inflammatory and anti-inflammatory mediators.\",\n  \"syntactic\": \"Secondary pro- and anti-inflammatory mediators are induced by primary pro-inflammatory cytokines.\",\n  \"both\": \"The production of secondary pro-inflammatory and anti-inflammatory mediators is stimulated by primary pro-inflammatory cytokines.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Primary pro-inflammatory cytokines induce secondary mediators that are both pro-inflammatory and anti-inflammatory.\",\n  \"syntactic\": \"Secondary mediators that are pro-inflammatory and anti-inflammatory are induced by primary pro-inflammatory cytokines.\",\n  \"both\": \"Primary pro-inflammatory cytokines induce mediators that are both pro-inflammatory and anti-inflammatory.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Primary inflammatory cytokines induce secondary inflammatory and anti-inflammatory mediators.\",\n  \"syntactic\": \"Secondary pro- and anti-inflammatory mediators are induced by primary pro-inflammatory cytokines.\",\n  \"both\": \"Primary inflammatory cytokines induce secondary mediators that are both inflammatory and anti-inflammatory.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Primary pro-inflammatory cytokines stimulate the production of secondary pro-inflammatory and anti-inflammatory mediators.",
+   "syntactic": "Secondary pro- and anti-inflammatory mediators are induced by primary pro-inflammatory cytokines.",
+   "both": "The production of secondary pro-inflammatory and anti-inflammatory mediators is stimulated by primary pro-inflammatory cytokines."
+  },
+  {
+   "lexical": "Primary pro-inflammatory cytokines induce secondary mediators that are both pro-inflammatory and anti-inflammatory.",
+   "syntactic": "Secondary mediators that are pro-inflammatory and anti-inflammatory are induced by primary pro-inflammatory cytokines.",
+   "both": "Primary pro-inflammatory cytokines induce mediators that are both pro-inflammatory and anti-inflammatory."
+  },
+  {
+   "lexical": "Primary inflammatory cytokines induce secondary inflammatory and anti-inflammatory mediators.",
+   "syntactic": "Secondary pro- and anti-inflammatory mediators are induced by primary pro-inflammatory cytokines.",
+   "both": "Primary inflammatory cytokines induce secondary mediators that are both inflammatory and anti-inflammatory."
+  }
+ ],
+ "parsed": {
+  "lexical": "Primary pro-inflammatory cytokines stimulate the production of secondary pro-inflammatory and anti-inflammatory mediators.",
+  "syntactic": "Secondary pro- and anti-inflammatory mediators are induced by primary pro-inflammatory cytokines.",
+  "both": "The production of secondary pro-inflammatory and anti-inflammatory mediators is stimulated by primary pro-inflammatory cytokines."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T10:31:40"
+}

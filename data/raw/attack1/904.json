@@ -1,0 +1,60 @@
+{
+ "qid": "904",
+ "claim": "PDPN promotes efficient motility along stromal surfaces by activating the C-type lectin receptor to rearrange the actin cytoskeleton in dendritic cells.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: PDPN promotes efficient motility along stromal surfaces by activating the C-type lectin receptor to rearrange the actin cytoskeleton in dendritic cells.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"PDPN fosters optimal locomotion along stromal interfaces by triggering the C-type lectin receptor to reorganize the actin cytoskeleton in dendritic cells.\",\n  \"syntactic\": \"Dendritic cells have their actin cytoskeleton rearranged by the C-type lectin receptor, which is activated by PDPN to facilitate efficient motility along stromal surfaces.\",\n  \"both\": \"By activating the C-type lectin receptor, PDPN enables optimal locomotion along stromal interfaces in dendritic cells through the reorganization of the actin cytoskeleton.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"PDPN facilitates rapid movement along stromal surfaces by triggering the C-type lectin receptor to reorganize the actin cytoskeleton in dendritic cells.\",\n  \"syntactic\": \"Dendritic cells exhibit efficient motility along stromal surfaces through the activation of the C-type lectin receptor, which is mediated by PDPN to rearrange the actin cytoskeleton.\",\n  \"both\": \"PDPN induces the reorganization of the actin cytoskeleton in dendritic cells to facilitate rapid movement along stromal surfaces through the C-type lectin receptor.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"PDPN facilitates expedient locomotion along stromal interfaces by triggering the C-type lectin receptor to reorganize the actin cytoskeleton in dendritic cells.\",\n  \"syntactic\": \"Dendritic cells are facilitated in expedient locomotion along stromal interfaces by the activation of the C-type lectin receptor to reorganize the actin cytoskeleton via PDPN.\",\n  \"both\": \"PDPN facilitates expedient locomotion along stromal interfaces by triggering the activation of the C-type lectin receptor to reorganize the actin cytoskeleton in dendritic cells.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "PDPN fosters optimal locomotion along stromal interfaces by triggering the C-type lectin receptor to reorganize the actin cytoskeleton in dendritic cells.",
+   "syntactic": "Dendritic cells have their actin cytoskeleton rearranged by the C-type lectin receptor, which is activated by PDPN to facilitate efficient motility along stromal surfaces.",
+   "both": "By activating the C-type lectin receptor, PDPN enables optimal locomotion along stromal interfaces in dendritic cells through the reorganization of the actin cytoskeleton."
+  },
+  {
+   "lexical": "PDPN facilitates rapid movement along stromal surfaces by triggering the C-type lectin receptor to reorganize the actin cytoskeleton in dendritic cells.",
+   "syntactic": "Dendritic cells exhibit efficient motility along stromal surfaces through the activation of the C-type lectin receptor, which is mediated by PDPN to rearrange the actin cytoskeleton.",
+   "both": "PDPN induces the reorganization of the actin cytoskeleton in dendritic cells to facilitate rapid movement along stromal surfaces through the C-type lectin receptor."
+  },
+  {
+   "lexical": "PDPN facilitates expedient locomotion along stromal interfaces by triggering the C-type lectin receptor to reorganize the actin cytoskeleton in dendritic cells.",
+   "syntactic": "Dendritic cells are facilitated in expedient locomotion along stromal interfaces by the activation of the C-type lectin receptor to reorganize the actin cytoskeleton via PDPN.",
+   "both": "PDPN facilitates expedient locomotion along stromal interfaces by triggering the activation of the C-type lectin receptor to reorganize the actin cytoskeleton in dendritic cells."
+  }
+ ],
+ "parsed": {
+  "lexical": "PDPN fosters optimal locomotion along stromal interfaces by triggering the C-type lectin receptor to reorganize the actin cytoskeleton in dendritic cells.",
+  "syntactic": "Dendritic cells have their actin cytoskeleton rearranged by the C-type lectin receptor, which is activated by PDPN to facilitate efficient motility along stromal surfaces.",
+  "both": "By activating the C-type lectin receptor, PDPN enables optimal locomotion along stromal interfaces in dendritic cells through the reorganization of the actin cytoskeleton."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T10:10:26"
+}

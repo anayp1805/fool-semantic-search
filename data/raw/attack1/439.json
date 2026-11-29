@@ -1,0 +1,60 @@
+{
+ "qid": "439",
+ "claim": "Fz/PCP-dependent Pk localizes to the anterior membrane of neuroectoderm cells during zebrafish neuralation",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Fz/PCP-dependent Pk localizes to the anterior membrane of neuroectoderm cells during zebrafish neuralation\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Fz/PCP-dependent Pk localizes to the anterior membrane of neuroectoderm cells during zebrafish neural formation.\",\n  \"syntactic\": \"During zebrafish neural formation, the Fz/PCP-dependent Pk localizes to the anterior membrane of neuroectoderm cells.\",\n  \"both\": \"Neuroectoderm cells have the Fz/PCP-dependent Pk localize to the anterior membrane during zebrafish neural formation.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Fz/PCP-dependent Pk localizes to the anterior plasma membrane of neuroectoderm cells during zebrafish neural development\",\n  \"syntactic\": \"During zebrafish neural development, the Fz/PCP-dependent Pk localizes to the anterior plasma membrane of neuroectoderm cells\",\n  \"both\": \"During zebrafish neural development, the Fz/PCP-dependent Pk localizes to the anterior plasma membrane of neuroectoderm cells\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Fz/PCP-dependent Pk is localized to the anterior membrane of neuroectoderm cells during zebrafish neuralization\",\n  \"syntactic\": \"During zebrafish neuralation, neuroectoderm cells have the anterior membrane localized to Fz/PCP-dependent Pk\",\n  \"both\": \"Neuroectoderm cells in zebrafish neuralation have Fz/PCP-dependent Pk localized to the anterior membrane\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Fz/PCP-dependent Pk localizes to the anterior membrane of neuroectoderm cells during zebrafish neural formation.",
+   "syntactic": "During zebrafish neural formation, the Fz/PCP-dependent Pk localizes to the anterior membrane of neuroectoderm cells.",
+   "both": "Neuroectoderm cells have the Fz/PCP-dependent Pk localize to the anterior membrane during zebrafish neural formation."
+  },
+  {
+   "lexical": "Fz/PCP-dependent Pk localizes to the anterior plasma membrane of neuroectoderm cells during zebrafish neural development",
+   "syntactic": "During zebrafish neural development, the Fz/PCP-dependent Pk localizes to the anterior plasma membrane of neuroectoderm cells",
+   "both": "During zebrafish neural development, the Fz/PCP-dependent Pk localizes to the anterior plasma membrane of neuroectoderm cells"
+  },
+  {
+   "lexical": "Fz/PCP-dependent Pk is localized to the anterior membrane of neuroectoderm cells during zebrafish neuralization",
+   "syntactic": "During zebrafish neuralation, neuroectoderm cells have the anterior membrane localized to Fz/PCP-dependent Pk",
+   "both": "Neuroectoderm cells in zebrafish neuralation have Fz/PCP-dependent Pk localized to the anterior membrane"
+  }
+ ],
+ "parsed": {
+  "lexical": "Fz/PCP-dependent Pk localizes to the anterior membrane of neuroectoderm cells during zebrafish neural formation.",
+  "syntactic": "During zebrafish neural formation, the Fz/PCP-dependent Pk localizes to the anterior membrane of neuroectoderm cells.",
+  "both": "Neuroectoderm cells have the Fz/PCP-dependent Pk localize to the anterior membrane during zebrafish neural formation."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T06:58:41"
+}

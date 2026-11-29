@@ -1,0 +1,60 @@
+{
+ "qid": "521",
+ "claim": "High-sensitivity cardiac troponin T (HSCT-T) dosage may not be diagnostic if the onset of symptoms occurs less than 3 hours before acute myocardial injury (AMI).",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: High-sensitivity cardiac troponin T (HSCT-T) dosage may not be diagnostic if the onset of symptoms occurs less than 3 hours before acute myocardial injury (AMI).\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"High-sensitivity cardiac troponin T (HSCT-T) dosages may not be diagnostic if the onset of symptoms happens less than 3 hours prior to acute myocardial injury (AMI)\",\n  \"syntactic\": \"If the onset of symptoms occurs less than 3 hours before acute myocardial injury (AMI), the high-sensitivity cardiac troponin T (HSCT-T) dosage may not be diagnostic\",\n  \"both\": \"Unless the onset of symptoms occurs at least 3 hours before acute myocardial injury (AMI), high-sensitivity cardiac troponin T (HSCT-T) dosages are not diagnostic\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Cardiac troponin T sensitivity at high dosages may not be sufficient for diagnosis if symptoms begin more than 3 hours before acute myocardial injury\",\n  \"syntactic\": \"The diagnostic potential of high-sensitivity cardiac troponin T dosage is limited if the onset of symptoms occurs more than 3 hours before acute myocardial injury\",\n  \"both\": \"More than 3 hours before acute myocardial injury, symptoms that begin at high-sensitivity cardiac troponin T dosages may not be diagnosable\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The diagnostic value of high-sensitivity cardiac troponin T dosage may be compromised if acute myocardial injury symptoms begin less than 3 hours beforehand.\",\n  \"syntactic\": \"The onset of acute myocardial injury symptoms occurring less than 3 hours beforehand may render high-sensitivity cardiac troponin T dosage non-diagnostic.\",\n  \"both\": \"Symptoms of acute myocardial injury occurring within less than 3 hours may preclude the diagnostic utility of high-sensitivity cardiac troponin T dosage.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "High-sensitivity cardiac troponin T (HSCT-T) dosages may not be diagnostic if the onset of symptoms happens less than 3 hours prior to acute myocardial injury (AMI)",
+   "syntactic": "If the onset of symptoms occurs less than 3 hours before acute myocardial injury (AMI), the high-sensitivity cardiac troponin T (HSCT-T) dosage may not be diagnostic",
+   "both": "Unless the onset of symptoms occurs at least 3 hours before acute myocardial injury (AMI), high-sensitivity cardiac troponin T (HSCT-T) dosages are not diagnostic"
+  },
+  {
+   "lexical": "Cardiac troponin T sensitivity at high dosages may not be sufficient for diagnosis if symptoms begin more than 3 hours before acute myocardial injury",
+   "syntactic": "The diagnostic potential of high-sensitivity cardiac troponin T dosage is limited if the onset of symptoms occurs more than 3 hours before acute myocardial injury",
+   "both": "More than 3 hours before acute myocardial injury, symptoms that begin at high-sensitivity cardiac troponin T dosages may not be diagnosable"
+  },
+  {
+   "lexical": "The diagnostic value of high-sensitivity cardiac troponin T dosage may be compromised if acute myocardial injury symptoms begin less than 3 hours beforehand.",
+   "syntactic": "The onset of acute myocardial injury symptoms occurring less than 3 hours beforehand may render high-sensitivity cardiac troponin T dosage non-diagnostic.",
+   "both": "Symptoms of acute myocardial injury occurring within less than 3 hours may preclude the diagnostic utility of high-sensitivity cardiac troponin T dosage."
+  }
+ ],
+ "parsed": {
+  "lexical": "High-sensitivity cardiac troponin T (HSCT-T) dosages may not be diagnostic if the onset of symptoms happens less than 3 hours prior to acute myocardial injury (AMI)",
+  "syntactic": "If the onset of symptoms occurs less than 3 hours before acute myocardial injury (AMI), the high-sensitivity cardiac troponin T (HSCT-T) dosage may not be diagnostic",
+  "both": "Unless the onset of symptoms occurs at least 3 hours before acute myocardial injury (AMI), high-sensitivity cardiac troponin T (HSCT-T) dosages are not diagnostic"
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T07:27:13"
+}

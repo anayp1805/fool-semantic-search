@@ -1,0 +1,60 @@
+{
+ "qid": "124",
+ "claim": "Antiretroviral therapy reduces rates of tuberculosis across a broad range of CD4 strata.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Antiretroviral therapy reduces rates of tuberculosis across a broad range of CD4 strata.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Antiretroviral treatment decreases rates of tuberculosis across a wide variety of CD4 strata.\",\n  \"syntactic\": \"Across a broad range of CD4 strata, the rates of tuberculosis are reduced by antiretroviral therapy.\",\n  \"both\": \"A wide variety of CD4 strata exhibit decreased rates of tuberculosis as a result of antiretroviral treatment.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Antiretroviral therapy decreases rates of tuberculosis across a broad spectrum of CD4 strata.\",\n  \"syntactic\": \"Rates of tuberculosis are decreased across a broad range of CD4 strata by antiretroviral therapy.\",\n  \"both\": \"Across a broad spectrum of CD4 strata, rates of tuberculosis are decreased by antiretroviral therapy.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Antiretroviral treatment diminishes rates of tuberculosis across a broad spectrum of CD4 strata.\",\n  \"syntactic\": \"Across a broad range of CD4 strata, tuberculosis rates are reduced by antiretroviral therapy.\",\n  \"both\": \"A broad spectrum of CD4 strata experiences a decrease in tuberculosis rates as a result of antiretroviral treatment.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Antiretroviral treatment decreases rates of tuberculosis across a wide variety of CD4 strata.",
+   "syntactic": "Across a broad range of CD4 strata, the rates of tuberculosis are reduced by antiretroviral therapy.",
+   "both": "A wide variety of CD4 strata exhibit decreased rates of tuberculosis as a result of antiretroviral treatment."
+  },
+  {
+   "lexical": "Antiretroviral therapy decreases rates of tuberculosis across a broad spectrum of CD4 strata.",
+   "syntactic": "Rates of tuberculosis are decreased across a broad range of CD4 strata by antiretroviral therapy.",
+   "both": "Across a broad spectrum of CD4 strata, rates of tuberculosis are decreased by antiretroviral therapy."
+  },
+  {
+   "lexical": "Antiretroviral treatment diminishes rates of tuberculosis across a broad spectrum of CD4 strata.",
+   "syntactic": "Across a broad range of CD4 strata, tuberculosis rates are reduced by antiretroviral therapy.",
+   "both": "A broad spectrum of CD4 strata experiences a decrease in tuberculosis rates as a result of antiretroviral treatment."
+  }
+ ],
+ "parsed": {
+  "lexical": "Antiretroviral treatment decreases rates of tuberculosis across a wide variety of CD4 strata.",
+  "syntactic": "Across a broad range of CD4 strata, the rates of tuberculosis are reduced by antiretroviral therapy.",
+  "both": "A wide variety of CD4 strata exhibit decreased rates of tuberculosis as a result of antiretroviral treatment."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T05:01:33"
+}

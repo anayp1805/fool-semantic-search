@@ -1,0 +1,60 @@
+{
+ "qid": "805",
+ "claim": "Monoclonal antibody targeting of N-cadherin inhibits metastasis.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Monoclonal antibody targeting of N-cadherin inhibits metastasis.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Monoclonal antibody targeting of N-cadherin suppresses the spread of cancer cells.\",\n  \"syntactic\": \"The spread of cancer cells is suppressed by monoclonal antibody targeting of N-cadherin.\",\n  \"both\": \"Monoclonal antibody targeting of N-cadherin suppresses the process of cancer cell dispersal.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Targeting N-cadherin with monoclonal antibodies prevents the spread of cancer.\",\n  \"syntactic\": \"The metastasis of cancer is inhibited by targeting N-cadherin with monoclonal antibodies.\",\n  \"both\": \"Targeting N-cadherin with monoclonal antibodies prevents cancer from spreading.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Targeting of N-cadherin by monoclonal antibodies inhibits metastasis.\",\n  \"syntactic\": \"Metastasis is inhibited by targeting N-cadherin with monoclonal antibodies.\",\n  \"both\": \"Targeting of N-cadherin by monoclonal antibodies leads to the inhibition of metastasis.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Monoclonal antibody targeting of N-cadherin suppresses the spread of cancer cells.",
+   "syntactic": "The spread of cancer cells is suppressed by monoclonal antibody targeting of N-cadherin.",
+   "both": "Monoclonal antibody targeting of N-cadherin suppresses the process of cancer cell dispersal."
+  },
+  {
+   "lexical": "Targeting N-cadherin with monoclonal antibodies prevents the spread of cancer.",
+   "syntactic": "The metastasis of cancer is inhibited by targeting N-cadherin with monoclonal antibodies.",
+   "both": "Targeting N-cadherin with monoclonal antibodies prevents cancer from spreading."
+  },
+  {
+   "lexical": "Targeting of N-cadherin by monoclonal antibodies inhibits metastasis.",
+   "syntactic": "Metastasis is inhibited by targeting N-cadherin with monoclonal antibodies.",
+   "both": "Targeting of N-cadherin by monoclonal antibodies leads to the inhibition of metastasis."
+  }
+ ],
+ "parsed": {
+  "lexical": "Monoclonal antibody targeting of N-cadherin suppresses the spread of cancer cells.",
+  "syntactic": "The spread of cancer cells is suppressed by monoclonal antibody targeting of N-cadherin.",
+  "both": "Monoclonal antibody targeting of N-cadherin suppresses the process of cancer cell dispersal."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T09:28:36"
+}
