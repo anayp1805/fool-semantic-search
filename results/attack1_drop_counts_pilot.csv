@@ -1,0 +1,5 @@
+type,generated,failed_parse,failed_duplicate,failed_jaccard,failed_nli,final
+lexical,20,0,0,9,,11
+syntactic,20,0,0,0,,20
+both,20,0,0,9,,11
+all,60,0,0,18,,42

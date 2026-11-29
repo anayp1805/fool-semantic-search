@@ -1,0 +1,60 @@
+{
+ "qid": "261",
+ "claim": "Chronic aerobic exercise alters endothelial function, improving vasodilating mechanisms mediated by NO.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Chronic aerobic exercise alters endothelial function, improving vasodilating mechanisms mediated by NO.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Chronic aerobic physical activity changes endothelial function, enhancing mechanisms of vasodilation that are mediated by nitric oxide.\",\n  \"syntactic\": \"Endothelial function is altered by chronic aerobic exercise, which improves mechanisms of vasodilation that are mediated by nitric oxide.\",\n  \"both\": \"Chronic aerobic physical activity changes endothelial function, thereby enhancing mechanisms of vasodilation that are mediated by nitric oxide.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Chronic aerobic physical activity changes endothelial function, enhancing vasodilating processes controlled by nitric oxide.\",\n  \"syntactic\": \"Endothelial function is altered by chronic aerobic exercise, which improves mechanisms for vasodilation mediated by nitric oxide.\",\n  \"both\": \"Chronic aerobic physical activity changes endothelial function, which is enhanced by vasodilating processes mediated by nitric oxide.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Chronic aerobic physical activity changes endothelial function, enhancing mechanisms for vasodilation that are mediated by nitric oxide.\",\n  \"syntactic\": \"Endothelial function is altered by chronic aerobic exercise, leading to improvements in vasodilating mechanisms that are mediated by nitric oxide.\",\n  \"both\": \"Chronic aerobic physical activity changes endothelial function, leading to enhancements in mechanisms for vasodilation that are mediated by nitric oxide.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Chronic aerobic physical activity changes endothelial function, enhancing mechanisms of vasodilation that are mediated by nitric oxide.",
+   "syntactic": "Endothelial function is altered by chronic aerobic exercise, which improves mechanisms of vasodilation that are mediated by nitric oxide.",
+   "both": "Chronic aerobic physical activity changes endothelial function, thereby enhancing mechanisms of vasodilation that are mediated by nitric oxide."
+  },
+  {
+   "lexical": "Chronic aerobic physical activity changes endothelial function, enhancing vasodilating processes controlled by nitric oxide.",
+   "syntactic": "Endothelial function is altered by chronic aerobic exercise, which improves mechanisms for vasodilation mediated by nitric oxide.",
+   "both": "Chronic aerobic physical activity changes endothelial function, which is enhanced by vasodilating processes mediated by nitric oxide."
+  },
+  {
+   "lexical": "Chronic aerobic physical activity changes endothelial function, enhancing mechanisms for vasodilation that are mediated by nitric oxide.",
+   "syntactic": "Endothelial function is altered by chronic aerobic exercise, leading to improvements in vasodilating mechanisms that are mediated by nitric oxide.",
+   "both": "Chronic aerobic physical activity changes endothelial function, leading to enhancements in mechanisms for vasodilation that are mediated by nitric oxide."
+  }
+ ],
+ "parsed": {
+  "lexical": "Chronic aerobic physical activity changes endothelial function, enhancing mechanisms of vasodilation that are mediated by nitric oxide.",
+  "syntactic": "Endothelial function is altered by chronic aerobic exercise, which improves mechanisms of vasodilation that are mediated by nitric oxide.",
+  "both": "Chronic aerobic physical activity changes endothelial function, thereby enhancing mechanisms of vasodilation that are mediated by nitric oxide."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T06:01:02"
+}

@@ -1,0 +1,16 @@
+system_a,system_b,ndcg@10_diff_a_minus_b,ci_low,ci_high,p_value
+bm25,contriever,0.0269,-0.0115,0.0671,0.1764
+bm25,e5-base-v2,-0.0432,-0.0779,-0.0078,0.018
+bm25,bge-small,-0.0365,-0.0691,-0.0035,0.0318
+bm25,bge-base,-0.0642,-0.0972,-0.0299,0.0004
+bm25,bge-large,-0.0701,-0.1039,-0.0362,0.0
+contriever,e5-base-v2,-0.0702,-0.1034,-0.036,0.0
+contriever,bge-small,-0.0635,-0.099,-0.0287,0.0002
+contriever,bge-base,-0.0911,-0.1229,-0.0589,0.0
+contriever,bge-large,-0.0971,-0.1309,-0.0637,0.0
+e5-base-v2,bge-small,0.0067,-0.0176,0.0306,0.601
+e5-base-v2,bge-base,-0.021,-0.0449,0.0019,0.0732
+e5-base-v2,bge-large,-0.0269,-0.0524,-0.001,0.0422
+bge-small,bge-base,-0.0277,-0.0479,-0.0072,0.0082
+bge-small,bge-large,-0.0336,-0.0554,-0.0116,0.0032
+bge-base,bge-large,-0.0059,-0.0275,0.0165,0.5776

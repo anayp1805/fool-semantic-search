@@ -1,0 +1,60 @@
+{
+ "qid": "721",
+ "claim": "Lupus-prone mice infected with curliproducing bacteria have higher autoantibody titers compared to controls.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Lupus-prone mice infected with curliproducing bacteria have higher autoantibody titers compared to controls.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Mice susceptible to lupus that have been infected with bacteria producing curli have higher autoantibody concentrations compared to controls.\",\n  \"syntactic\": \"Compared to controls, mice prone to lupus and infected with curli-producing bacteria have higher autoantibody titers.\",\n  \"both\": \"Mice susceptible to lupus and infected with bacteria that produce curli have higher autoantibody levels compared to controls.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Mice prone to lupus, infected with bacteria that produce curlin, exhibit elevated levels of autoantibodies compared to the controls.\",\n  \"syntactic\": \"Compared to controls, mice prone to lupus that are infected with bacteria producing curlin have higher levels of autoantibodies.\",\n  \"both\": \"Compared to the controls, mice susceptible to lupus that have been infected with curliproducing bacteria have higher autoantibody titers.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Mice susceptible to lupus, infected with microorganisms that produce curlin, exhibit higher levels of autoantibody compared to uninfected controls.\",\n  \"syntactic\": \"Compared to controls, mice susceptible to lupus and infected with curliproducing bacteria have higher levels of autoantibodies.\",\n  \"both\": \"Mice prone to lupus, infected with bacteria that produce curlin, exhibit higher autoantibody levels than uninfected controls.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Mice susceptible to lupus that have been infected with bacteria producing curli have higher autoantibody concentrations compared to controls.",
+   "syntactic": "Compared to controls, mice prone to lupus and infected with curli-producing bacteria have higher autoantibody titers.",
+   "both": "Mice susceptible to lupus and infected with bacteria that produce curli have higher autoantibody levels compared to controls."
+  },
+  {
+   "lexical": "Mice prone to lupus, infected with bacteria that produce curlin, exhibit elevated levels of autoantibodies compared to the controls.",
+   "syntactic": "Compared to controls, mice prone to lupus that are infected with bacteria producing curlin have higher levels of autoantibodies.",
+   "both": "Compared to the controls, mice susceptible to lupus that have been infected with curliproducing bacteria have higher autoantibody titers."
+  },
+  {
+   "lexical": "Mice susceptible to lupus, infected with microorganisms that produce curlin, exhibit higher levels of autoantibody compared to uninfected controls.",
+   "syntactic": "Compared to controls, mice susceptible to lupus and infected with curliproducing bacteria have higher levels of autoantibodies.",
+   "both": "Mice prone to lupus, infected with bacteria that produce curlin, exhibit higher autoantibody levels than uninfected controls."
+  }
+ ],
+ "parsed": {
+  "lexical": "Mice susceptible to lupus that have been infected with bacteria producing curli have higher autoantibody concentrations compared to controls.",
+  "syntactic": "Compared to controls, mice prone to lupus and infected with curli-producing bacteria have higher autoantibody titers.",
+  "both": "Mice susceptible to lupus and infected with bacteria that produce curli have higher autoantibody levels compared to controls."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T08:52:49"
+}

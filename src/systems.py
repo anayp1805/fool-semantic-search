@@ -10,9 +10,11 @@ from .common import CACHE, get_device
 
 BGE_Q = "Represent this sentence for searching relevant passages: "
 
-# Dense models. q / d are the prefixes each model expects. All use cosine similarity.
+# Dense models. q / d are the prefixes each model expects.
+# norm=True: cosine similarity on normalized embeddings. Contriever was trained with a plain
+# dot product on unnormalized embeddings, so it keeps that (norm=False), as in the original paper.
 DENSE_MODELS = {
-    "contriever": dict(name="facebook/contriever", q="", d=""),
+    "contriever": dict(name="facebook/contriever", q="", d="", norm=False),
     "e5-base-v2": dict(name="intfloat/e5-base-v2", q="query: ", d="passage: "),
     "bge-small": dict(name="BAAI/bge-small-en-v1.5", q=BGE_Q, d=""),
     "bge-base": dict(name="BAAI/bge-base-en-v1.5", q=BGE_Q, d=""),
@@ -31,6 +33,7 @@ class DenseSystem:
         self.cfg = DENSE_MODELS[key]
         self.corpus = corpus
         self.doc_ids = sorted(corpus)
+        self.norm = self.cfg.get("norm", True)
         self._model = None
         self._doc_emb = None
 
@@ -45,12 +48,13 @@ class DenseSystem:
     def doc_embeddings(self):
         if self._doc_emb is None:
             CACHE.mkdir(parents=True, exist_ok=True)
-            npy, ids = CACHE / f"{self.key}_docs.npy", CACHE / f"{self.key}_docs.json"
+            tag = self.key if self.norm else f"{self.key}_raw"
+            npy, ids = CACHE / f"{tag}_docs.npy", CACHE / f"{tag}_docs.json"
             if npy.exists() and ids.exists() and json.loads(ids.read_text()) == self.doc_ids:
                 self._doc_emb = np.load(npy)
             else:
                 texts = [self.cfg["d"] + doc_text(self.corpus[i]) for i in self.doc_ids]
-                emb = self.model.encode(texts, batch_size=32, normalize_embeddings=True,
+                emb = self.model.encode(texts, batch_size=32, normalize_embeddings=self.norm,
                                         show_progress_bar=True, convert_to_numpy=True)
                 self._doc_emb = emb.astype(np.float32)
                 np.save(npy, self._doc_emb)
@@ -59,7 +63,7 @@ class DenseSystem:
 
     def encode_queries(self, texts):
         return self.model.encode([self.cfg["q"] + t for t in texts], batch_size=64,
-                                 normalize_embeddings=True, convert_to_numpy=True)
+                                 normalize_embeddings=self.norm, convert_to_numpy=True)
 
     def score_matrix(self, queries):
         """Returns (query_ids, scores) with scores shape (num_queries, num_docs). Hybrid reuses this."""

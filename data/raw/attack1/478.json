@@ -1,0 +1,60 @@
+{
+ "qid": "478",
+ "claim": "Golli-deficient T-cells prefer to differentiate into an anergic phenotype in the adaptive immune response when there are increased levels of Ca2+ in the cytosol.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Golli-deficient T-cells prefer to differentiate into an anergic phenotype in the adaptive immune response when there are increased levels of Ca2+ in the cytosol.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Golli-deficient T-cells tend to differentiate into an anergic phenotype in the adaptive immune response under conditions of heightened cytosolic Ca2+ levels.\",\n  \"syntactic\": \"In the adaptive immune response, Golli-deficient T-cells tend to differentiate into an anergic phenotype when Ca2+ levels in the cytosol are elevated.\",\n  \"both\": \"The differentiation of Golli-deficient T-cells into an anergic phenotype in the adaptive immune response is facilitated by elevated levels of Ca2+ in the cytosol.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Golli-lacking T-cells tend to differentiate into an anergic state in the adaptive immune reaction when there are augmented levels of calcium ions in the cytoplasm.\",\n  \"syntactic\": \"In the adaptive immune response, Golli-deficient T-cells preferentially differentiate into an anergic phenotype when the concentration of Ca2+ ions is elevated within the cytosol.\",\n  \"both\": \"T-cells that lack Golli preferentially differentiate into an anergic state in the adaptive immune response when there is an increase in the concentration of Ca2+ ions within the cytosol.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"T-cells deficient in Golli preferentially differentiate into an anergic phenotype within the adaptive immune response under circumstances where cytosolic Ca2+ concentrations are heightened.\",\n  \"syntactic\": \"In the adaptive immune response, T-cells deficient in Golli preferentially differentiate into an anergic phenotype when Ca2+ levels in the cytosol are elevated.\",\n  \"both\": \"Within the adaptive immune response, preferential differentiation of T-cells deficient in Golli into an anergic phenotype occurs when cytosolic Ca2+ concentrations are increased.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Golli-deficient T-cells tend to differentiate into an anergic phenotype in the adaptive immune response under conditions of heightened cytosolic Ca2+ levels.",
+   "syntactic": "In the adaptive immune response, Golli-deficient T-cells tend to differentiate into an anergic phenotype when Ca2+ levels in the cytosol are elevated.",
+   "both": "The differentiation of Golli-deficient T-cells into an anergic phenotype in the adaptive immune response is facilitated by elevated levels of Ca2+ in the cytosol."
+  },
+  {
+   "lexical": "Golli-lacking T-cells tend to differentiate into an anergic state in the adaptive immune reaction when there are augmented levels of calcium ions in the cytoplasm.",
+   "syntactic": "In the adaptive immune response, Golli-deficient T-cells preferentially differentiate into an anergic phenotype when the concentration of Ca2+ ions is elevated within the cytosol.",
+   "both": "T-cells that lack Golli preferentially differentiate into an anergic state in the adaptive immune response when there is an increase in the concentration of Ca2+ ions within the cytosol."
+  },
+  {
+   "lexical": "T-cells deficient in Golli preferentially differentiate into an anergic phenotype within the adaptive immune response under circumstances where cytosolic Ca2+ concentrations are heightened.",
+   "syntactic": "In the adaptive immune response, T-cells deficient in Golli preferentially differentiate into an anergic phenotype when Ca2+ levels in the cytosol are elevated.",
+   "both": "Within the adaptive immune response, preferential differentiation of T-cells deficient in Golli into an anergic phenotype occurs when cytosolic Ca2+ concentrations are increased."
+  }
+ ],
+ "parsed": {
+  "lexical": "Golli-deficient T-cells tend to differentiate into an anergic phenotype in the adaptive immune response under conditions of heightened cytosolic Ca2+ levels.",
+  "syntactic": "In the adaptive immune response, Golli-deficient T-cells tend to differentiate into an anergic phenotype when Ca2+ levels in the cytosol are elevated.",
+  "both": "The differentiation of Golli-deficient T-cells into an anergic phenotype in the adaptive immune response is facilitated by elevated levels of Ca2+ in the cytosol."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T07:08:03"
+}

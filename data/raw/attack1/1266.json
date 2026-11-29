@@ -1,0 +1,60 @@
+{
+ "qid": "1266",
+ "claim": "The risk of breast cancer among parous women increases with placental weight of pregnancies, and this association is strongest for premenopausal breast cancer.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: The risk of breast cancer among parous women increases with placental weight of pregnancies, and this association is strongest for premenopausal breast cancer.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The likelihood of breast cancer among women who have given birth increases with the weight of the placenta during pregnancies, and this correlation is most pronounced for premenopausal breast cancer.\",\n  \"syntactic\": \"Among parous women, the association between placental weight of pregnancies and the risk of breast cancer is strongest for premenopausal breast cancer, and this risk increases with placental weight.\",\n  \"both\": \"The correlation between placental weight of pregnancies and the risk of breast cancer among women who have given birth is most pronounced for premenopausal breast cancer, and this risk rises with increasing placental weight during pregnancies.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The danger of breast cancer in women who have given birth rises with the weight of the placenta in their pregnancies, and this correlation is most pronounced for premenopausal breast cancer.\",\n  \"syntactic\": \"The risk of breast cancer among parous women increases with the weight of the placenta in their pregnancies, and this association is particularly strong for premenopausal breast cancer.\",\n  \"both\": \"Women who have given birth have a growing risk of breast cancer that is correlated with the weight of the placenta in their pregnancies, and this connection is most pronounced for breast cancer in women who have not yet entered menopause.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The risk of breast cancer among multiparous women escalates with placental weight of pregnancies, and this correlation is most pronounced for premenopausal breast cancer.\",\n  \"syntactic\": \"Among multiparous women, the risk of breast cancer escalates with the placental weight of pregnancies, and this association is strongest for premenopausal breast cancer.\",\n  \"both\": \"The risk of breast cancer in multiparous women increases with placental weight of pregnancies, and the correlation is most pronounced for premenopausal breast cancer.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "The likelihood of breast cancer among women who have given birth increases with the weight of the placenta during pregnancies, and this correlation is most pronounced for premenopausal breast cancer.",
+   "syntactic": "Among parous women, the association between placental weight of pregnancies and the risk of breast cancer is strongest for premenopausal breast cancer, and this risk increases with placental weight.",
+   "both": "The correlation between placental weight of pregnancies and the risk of breast cancer among women who have given birth is most pronounced for premenopausal breast cancer, and this risk rises with increasing placental weight during pregnancies."
+  },
+  {
+   "lexical": "The danger of breast cancer in women who have given birth rises with the weight of the placenta in their pregnancies, and this correlation is most pronounced for premenopausal breast cancer.",
+   "syntactic": "The risk of breast cancer among parous women increases with the weight of the placenta in their pregnancies, and this association is particularly strong for premenopausal breast cancer.",
+   "both": "Women who have given birth have a growing risk of breast cancer that is correlated with the weight of the placenta in their pregnancies, and this connection is most pronounced for breast cancer in women who have not yet entered menopause."
+  },
+  {
+   "lexical": "The risk of breast cancer among multiparous women escalates with placental weight of pregnancies, and this correlation is most pronounced for premenopausal breast cancer.",
+   "syntactic": "Among multiparous women, the risk of breast cancer escalates with the placental weight of pregnancies, and this association is strongest for premenopausal breast cancer.",
+   "both": "The risk of breast cancer in multiparous women increases with placental weight of pregnancies, and the correlation is most pronounced for premenopausal breast cancer."
+  }
+ ],
+ "parsed": {
+  "lexical": "The likelihood of breast cancer among women who have given birth increases with the weight of the placenta during pregnancies, and this correlation is most pronounced for premenopausal breast cancer.",
+  "syntactic": "Among parous women, the association between placental weight of pregnancies and the risk of breast cancer is strongest for premenopausal breast cancer, and this risk increases with placental weight.",
+  "both": "The correlation between placental weight of pregnancies and the risk of breast cancer among women who have given birth is most pronounced for premenopausal breast cancer, and this risk rises with increasing placental weight during pregnancies."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T12:10:22"
+}

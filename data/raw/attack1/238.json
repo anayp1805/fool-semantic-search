@@ -1,0 +1,60 @@
+{
+ "qid": "238",
+ "claim": "Cells undergoing methionine restriction may activate miRNAs.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Cells undergoing methionine restriction may activate miRNAs.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Cells experiencing methionine limitation might trigger microRNAs.\",\n  \"syntactic\": \"miRNAs can be activated in cells under methionine restriction.\",\n  \"both\": \"The activation of microRNAs can be initiated in cells under methionine limitation.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Cells subjected to methionine restriction may initiate the activation of miRNAs.\",\n  \"syntactic\": \"miRNAs may be activated in cells that are undergoing methionine restriction.\",\n  \"both\": \"Cells subjected to methionine restriction may initiate the activation of miRNAs.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Cells under methionine restriction may activate microRNAs.\",\n  \"syntactic\": \"The miRNAs are activated in cells undergoing methionine restriction.\",\n  \"both\": \"Methionine restriction in cells may trigger microRNA activation.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Cells experiencing methionine limitation might trigger microRNAs.",
+   "syntactic": "miRNAs can be activated in cells under methionine restriction.",
+   "both": "The activation of microRNAs can be initiated in cells under methionine limitation."
+  },
+  {
+   "lexical": "Cells subjected to methionine restriction may initiate the activation of miRNAs.",
+   "syntactic": "miRNAs may be activated in cells that are undergoing methionine restriction.",
+   "both": "Cells subjected to methionine restriction may initiate the activation of miRNAs."
+  },
+  {
+   "lexical": "Cells under methionine restriction may activate microRNAs.",
+   "syntactic": "The miRNAs are activated in cells undergoing methionine restriction.",
+   "both": "Methionine restriction in cells may trigger microRNA activation."
+  }
+ ],
+ "parsed": {
+  "lexical": "Cells experiencing methionine limitation might trigger microRNAs.",
+  "syntactic": "miRNAs can be activated in cells under methionine restriction.",
+  "both": "The activation of microRNAs can be initiated in cells under methionine limitation."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T05:54:39"
+}

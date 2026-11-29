@@ -1,0 +1,60 @@
+{
+ "qid": "1199",
+ "claim": "The benefits of colchicine were achieved with effective widespread use of secondary prevention strategies such as high-dose statins.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: The benefits of colchicine were achieved with effective widespread use of secondary prevention strategies such as high-dose statins.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The advantages of colchicine were obtained through the effective extensive application of supplementary preventive measures like high-dose statins.\",\n  \"syntactic\": \"Effective widespread use of supplementary preventive measures such as high-dose statins led to the benefits of colchicine.\",\n  \"both\": \"The advantages of colchicine were obtained through the effective extensive application of supplementary preventive measures like high-dose statins.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The advantages of colchicine were obtained through the implementation of effective universal application of secondary prevention tactics like high-dose statins.\",\n  \"syntactic\": \"Effective widespread use of secondary prevention strategies such as high-dose statins resulted in the benefits of colchicine.\",\n  \"both\": \"The advantages of colchicine were realized through the extensive application of effective secondary prevention measures like high-dose statins.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"The advantages of colchicine were realized with effective widespread implementation of supplementary preventive measures such as high-dose statins.\",\n  \"syntactic\": \"Effective widespread use of secondary prevention strategies such as high-dose statins achieved the benefits of colchicine.\",\n  \"both\": \"With effective widespread implementation of supplementary preventive measures such as high-dose statins, the advantages of colchicine were realized.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "The advantages of colchicine were obtained through the effective extensive application of supplementary preventive measures like high-dose statins.",
+   "syntactic": "Effective widespread use of supplementary preventive measures such as high-dose statins led to the benefits of colchicine.",
+   "both": "The advantages of colchicine were obtained through the effective extensive application of supplementary preventive measures like high-dose statins."
+  },
+  {
+   "lexical": "The advantages of colchicine were obtained through the implementation of effective universal application of secondary prevention tactics like high-dose statins.",
+   "syntactic": "Effective widespread use of secondary prevention strategies such as high-dose statins resulted in the benefits of colchicine.",
+   "both": "The advantages of colchicine were realized through the extensive application of effective secondary prevention measures like high-dose statins."
+  },
+  {
+   "lexical": "The advantages of colchicine were realized with effective widespread implementation of supplementary preventive measures such as high-dose statins.",
+   "syntactic": "Effective widespread use of secondary prevention strategies such as high-dose statins achieved the benefits of colchicine.",
+   "both": "With effective widespread implementation of supplementary preventive measures such as high-dose statins, the advantages of colchicine were realized."
+  }
+ ],
+ "parsed": {
+  "lexical": "The advantages of colchicine were obtained through the effective extensive application of supplementary preventive measures like high-dose statins.",
+  "syntactic": "Effective widespread use of supplementary preventive measures such as high-dose statins led to the benefits of colchicine.",
+  "both": "The advantages of colchicine were obtained through the effective extensive application of supplementary preventive measures like high-dose statins."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T11:42:50"
+}

@@ -18,7 +18,8 @@ Contriever, E5-base-v2, BGE small/base/large. Results: `results/baseline.csv`. R
 
 ## Notes
 - BM25 uses k1=0.9, b=0.4. It uses Pyserini if Java 21+ works, otherwise bm25s. The `backend` column in the results says which.
-- All dense models use cosine similarity on normalized embeddings, max length 512.
+- Dense models use cosine similarity on normalized embeddings, except Contriever, which uses a dot product
+  on unnormalized embeddings as in its paper. Max length 512.
 - Seed is 42 (`src/common.py`).
 
 ## Final deliverable
@@ -28,3 +29,10 @@ Contriever, E5-base-v2, BGE small/base/large. Results: `results/baseline.csv`. R
 
 ## Push to GitHub
     bash push.sh https://github.com/<user>/<repo>.git
+
+## Attack and rewrite results
+    python scripts/run_attacks.py
+Runs every system on whichever of `data/attack1.jsonl`, `data/attack2.jsonl`, `data/rewrite_clean.jsonl`,
+`data/rewrite_attack1.jsonl`, `data/rewrite_attack2.jsonl` exist. Saves rankings to `runs/` and tables to
+`results/attack_scores.csv`, `results/baseline_ci.csv`, `results/baseline_pairs.csv`.
+Topic edits get only top-10 overlap (their relevance labels no longer hold). Confidence intervals are per claim.

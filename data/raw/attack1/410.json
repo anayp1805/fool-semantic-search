@@ -1,0 +1,60 @@
+{
+ "qid": "410",
+ "claim": "Febrile seizures increase the threshold for development of epilepsy.",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "prompt_version": "v2",
+ "prompt_hash": "25462965ca77",
+ "system": "You rewrite scientific claims. Every rewrite must mean exactly the same thing as the original. Rules:\n- Keep every negation and the direction of every effect (increases/decreases, higher/lower).\n- Copy numbers, units and quantity words exactly as written (all, some, only, most, a total of, at least, ...). Never turn an exact amount into an approximate one or the reverse.\n- Keep named entities (genes, proteins, drugs, diseases, cell types, populations). You may write out an abbreviation in full, but never swap an entity for a broader, narrower or related one.\n- Do not change what is claimed to happen: no new outcomes, mechanisms or causes.\n- Do not add, drop, hedge or strengthen any information.\nReply with JSON only.",
+ "user": "Rewrite the claim three ways:\n1. \"lexical\": replace every word except named entities, numbers and quantity words with a synonym or equivalent phrase; keep the sentence structure.\n2. \"syntactic\": restructure the sentence (active/passive voice, clause order, noun vs verb forms); keep the words where possible.\n3. \"both\": change the structure AND replace every word except named entities, numbers and quantity words.\nChanging only one or two words is not enough for \"lexical\" or \"both\".\n\nExample\nClaim: Aspirin use does not lower the risk of stroke in all women under 50.\n{\"lexical\": \"Taking aspirin does not reduce the likelihood of stroke in all females younger than 50.\", \"syntactic\": \"In all women under 50, the risk of stroke is not lowered by the use of aspirin.\", \"both\": \"For all females younger than 50, the likelihood of having a stroke is not reduced by taking aspirin.\"}\n\nClaim: Febrile seizures increase the threshold for development of epilepsy.\nReturn only JSON with the keys \"lexical\", \"syntactic\" and \"both\".",
+ "params": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "num_return_sequences": 3
+ },
+ "dtype": "torch.bfloat16",
+ "attempts": [
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Febrile convulsions elevate the threshold for epilepsy development.\",\n  \"syntactic\": \"Epilepsy development is elevated by the presence of febrile seizures.\",\n  \"both\": \"The presence of febrile convulsions raises the threshold for epilepsy development.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Febrile convulsions elevate the threshold for the onset of epilepsy.\",\n  \"syntactic\": \"The threshold for the onset of epilepsy is elevated by febrile seizures.\",\n  \"both\": \"Febrile convulsions raise the threshold for the development of epilepsy.\"\n}",
+   "valid": true
+  },
+  {
+   "seed": 42,
+   "output": "{\n  \"lexical\": \"Fever-induced seizures elevate the threshold for epilepsy development.\",\n  \"syntactic\": \"The threshold for the development of epilepsy is elevated by febrile seizures.\",\n  \"both\": \"Fever-induced seizures lead to an elevated threshold for epilepsy development.\"\n}",
+   "valid": true
+  }
+ ],
+ "samples": [
+  {
+   "lexical": "Febrile convulsions elevate the threshold for epilepsy development.",
+   "syntactic": "Epilepsy development is elevated by the presence of febrile seizures.",
+   "both": "The presence of febrile convulsions raises the threshold for epilepsy development."
+  },
+  {
+   "lexical": "Febrile convulsions elevate the threshold for the onset of epilepsy.",
+   "syntactic": "The threshold for the onset of epilepsy is elevated by febrile seizures.",
+   "both": "Febrile convulsions raise the threshold for the development of epilepsy."
+  },
+  {
+   "lexical": "Fever-induced seizures elevate the threshold for epilepsy development.",
+   "syntactic": "The threshold for the development of epilepsy is elevated by febrile seizures.",
+   "both": "Fever-induced seizures lead to an elevated threshold for epilepsy development."
+  }
+ ],
+ "parsed": {
+  "lexical": "Febrile convulsions elevate the threshold for epilepsy development.",
+  "syntactic": "Epilepsy development is elevated by the presence of febrile seizures.",
+  "both": "The presence of febrile convulsions raises the threshold for epilepsy development."
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1"
+ },
+ "created": "2026-11-24T06:45:39"
+}
