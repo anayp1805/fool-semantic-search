@@ -138,8 +138,187 @@ class BM25System:
         return {q: [(self.doc_ids[int(res[i][j])], float(sc[i][j])) for j in range(kk)]
                 for i, q in enumerate(qids)}
 
+class SpladeSystem:
+    key = "splade++"
+    checkpoint = "naver/splade-cocondenser-ensembledistil"
 
+    def __init__(self, corpus):
+        self.corpus = corpus
+        self.doc_ids = sorted(corpus)
+        self._model = None
+        self._doc_vectors = None
+
+    @property
+    def model(self):
+        if self._model is None:
+            from sentence_transformers import SparseEncoder
+
+            device = get_device()
+            if str(device) == "mps":
+                device = "cpu"
+            self._model = SparseEncoder(self.checkpoint, device=device)
+            self._model.max_seq_length = 256
+        return self._model
+
+    @staticmethod
+    def _to_csr(vectors):
+        from scipy.sparse import csr_matrix
+
+        vectors = vectors.cpu().coalesce()
+        rows, cols = vectors.indices().numpy()
+        return csr_matrix(
+            (vectors.values().float().numpy(), (rows, cols)),
+            shape=tuple(vectors.shape),
+        )
+
+    def doc_vectors(self):
+        if self._doc_vectors is None:
+            texts = [doc_text(self.corpus[doc_id]) for doc_id in self.doc_ids]
+            vectors = self.model.encode_document(
+                texts, batch_size=8, show_progress_bar=True
+            )
+            self._doc_vectors = self._to_csr(vectors)
+        return self._doc_vectors
+
+    def search(self, queries, k=100):
+        qids = list(queries)
+        kk = min(k, len(self.doc_ids))
+        if not qids or kk <= 0:
+            return {qid: [] for qid in qids}
+
+        vectors = self.model.encode_query(
+            [queries[qid] for qid in qids], batch_size=8
+        )
+        scores = self._to_csr(vectors) @ self.doc_vectors().T
+
+        run = {}
+        for i, qid in enumerate(qids):
+            row = scores.getrow(i).toarray().ravel()
+            top = np.argsort(-row, kind="stable")[:kk]
+            run[qid] = [(self.doc_ids[j], float(row[j])) for j in top]
+        return run
+class ColBERTSystem:
+    key = "colbertv2"
+    backend = "pylate-exhaustive"
+    checkpoint = "colbert-ir/colbertv2.0"
+
+    def __init__(self, corpus):
+        self.corpus = corpus
+        self.doc_ids = sorted(corpus)
+        self._model = None
+        self._doc_embeddings = None
+
+    @property
+    def model(self):
+        if self._model is None:
+            from pylate import models
+
+            self._model = models.ColBERT(
+                model_name_or_path=self.checkpoint,
+                device=get_device(),
+                document_length=512,
+                query_prefix="[unused0]",
+                document_prefix="[unused1]",
+            )
+        return self._model
+
+    def doc_embeddings(self):
+        import hashlib
+        import importlib.metadata
+
+        if self._doc_embeddings is None:
+            CACHE.mkdir(parents=True, exist_ok=True)
+
+            # Separate caches for different corpora and encoding settings.
+            fingerprint = hashlib.sha256()
+            settings = [
+                self.checkpoint,
+                512,
+                "[unused0]",
+                "[unused1]",
+                importlib.metadata.version("pylate"),
+            ]
+            fingerprint.update(json.dumps(settings).encode("utf-8"))
+
+            texts = []
+            for doc_id in self.doc_ids:
+                text = doc_text(self.corpus[doc_id])
+                texts.append(text)
+                fingerprint.update(
+                    json.dumps([doc_id, text]).encode("utf-8")
+                )
+
+            cache_path = CACHE / f"colbertv2_{fingerprint.hexdigest()}.npz"
+
+            if cache_path.exists():
+                print("Loading cached ColBERTv2 document embeddings.", flush=True)
+                with np.load(cache_path, allow_pickle=False) as saved:
+                    self._doc_embeddings = [
+                        saved[f"arr_{i}"] for i in range(len(self.doc_ids))
+                    ]
+            else:
+                self._doc_embeddings = self.model.encode(
+                    texts,
+                    is_query=False,
+                    batch_size=8,
+                    convert_to_numpy=True,
+                    show_progress_bar=True,
+                )
+
+                # Publish the cache only after the entire file is written.
+                temporary_path = cache_path.with_suffix(".tmp")
+                with temporary_path.open("wb") as file:
+                    np.savez(file, *self._doc_embeddings)
+                temporary_path.replace(cache_path)
+                print("Saved ColBERTv2 document embeddings.", flush=True)
+
+        return self._doc_embeddings
+
+    def search(self, queries, k=100):
+        from pylate import rank
+        from tqdm.auto import tqdm
+
+        kk = min(k, len(self.doc_ids))
+        if not queries or kk <= 0:
+            return {qid: [] for qid in queries}
+
+        document_embeddings = self.doc_embeddings()
+        qids = list(queries)
+        query_embeddings = self.model.encode(
+            [queries[qid] for qid in qids],
+            is_query=True,
+            batch_size=8,
+            convert_to_numpy=True,
+            show_progress_bar=True,
+        )
+
+        run = {}
+        for qid, query_embedding in tqdm(
+            zip(qids, query_embeddings),
+            total=len(qids),
+            desc="Ranking ColBERTv2 queries",
+        ):
+            hits = []
+            for start in range(0, len(self.doc_ids), 64):
+                end = start + 64
+                results = rank.rerank(
+                    documents_ids=[self.doc_ids[start:end]],
+                    queries_embeddings=[query_embedding],
+                    documents_embeddings=[document_embeddings[start:end]],
+                )
+                hits.extend(
+                    (hit["id"], float(hit["score"])) for hit in results[0]
+                )
+
+            hits.sort(key=lambda hit: hit[1], reverse=True)
+            run[qid] = hits[:kk]
+
+        return run
 def get_system(name, corpus, bm25_backend="auto"):
     if name == "bm25":
         return BM25System(corpus, bm25_backend)
+    if name == "splade++":
+        return SpladeSystem(corpus)
+    if name == "colbertv2":
+        return ColBERTSystem(corpus)
     return DenseSystem(name, corpus)

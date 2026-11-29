@@ -18,6 +18,7 @@ def main():
     ap.add_argument("--systems", nargs="+", default=ALL_SYSTEMS)
     ap.add_argument("--bm25-backend", default="auto", choices=["auto", "pyserini", "bm25s"])
     ap.add_argument("--limit", type=int, default=0, help="debug: use only the first N test claims")
+    ap.add_argument("--output", type=Path, default=RESULTS / "baseline.csv")
     args = ap.parse_args()
 
     set_seed()
