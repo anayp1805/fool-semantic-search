@@ -1,0 +1,4 @@
+group,n,kappa_human_vs_nli,accuracy_human_vs_nli,n_nli_kept,nli_kept_judged_valid,n_nli_dropped,nli_dropped_judged_invalid
+all,100,0.52,0.76,70,0.9429,30,0.3333
+attack1,50,0.2473,0.72,35,0.8857,15,0.3333
+attack2,50,0.4118,0.8,35,1.0,15,0.3333
