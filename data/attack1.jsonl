@@ -9,7 +9,6 @@
 {"qid": "5", "query": "In the UK, a total of one in two thousand people have abnormal PrP positivity.", "type": "both", "jaccard": 0.3636}
 {"qid": "13", "query": "Low birth weight is responsible for a total of 5% of perinatal mortality.", "type": "syntactic", "jaccard": 0.6667}
 {"qid": "13", "query": "Perinatal mortality is attributed to low birth weight in a total of five percent.", "type": "both", "jaccard": 0.4545}
-{"qid": "36", "query": "A lack of vitamin B12 elevates blood concentrations of homocysteine.", "type": "lexical", "jaccard": 0.4}
 {"qid": "36", "query": "The blood levels of homocysteine are elevated by a deficiency of vitamin B12.", "type": "syntactic", "jaccard": 0.75}
 {"qid": "42", "query": "Subjects with the homozygous alpha (+)- thalassemia trait have a raised vulnerability to severe anemia due to a high microerythrocyte count.", "type": "syntactic", "jaccard": 0.7857}
 {"qid": "48", "query": "The UK has 1,000 people who are asymptomatic carriers of vCJD infection.", "type": "syntactic", "jaccard": 0.8889}
@@ -19,7 +18,6 @@
 {"qid": "50", "query": "Some skin tumors express the gene AIRE.", "type": "syntactic", "jaccard": 0.5714}
 {"qid": "50", "query": "Certain skin neoplasms exhibit expression of the gene AIRE.", "type": "both", "jaccard": 0.2}
 {"qid": "51", "query": "Expression of ALDH1 is linked to improved breast cancer results.", "type": "lexical", "jaccard": 0.4}
-{"qid": "51", "query": "Breast cancer outcomes are associated with ALDH1 expression.", "type": "syntactic", "jaccard": 0.8571}
 {"qid": "53", "query": "Expression of ALDH1 is linked to a worse outcome in breast cancer.", "type": "lexical", "jaccard": 0.4}
 {"qid": "53", "query": "In breast cancer, a poorer prognosis is associated with ALDH1 expression.", "type": "syntactic", "jaccard": 1.0}
 {"qid": "53", "query": "A worse outcome in breast cancer is correlated with ALDH1 expression.", "type": "both", "jaccard": 0.4}
@@ -43,11 +41,9 @@
 {"qid": "113", "query": "Angiotensin-converting enzyme inhibitors are linked with a heightened danger of functional renal inadequacy.", "type": "lexical", "jaccard": 0.4286}
 {"qid": "113", "query": "The use of angiotensin-converting enzyme inhibitors is associated with an increased risk of developing functional renal insufficiency.", "type": "syntactic", "jaccard": 0.8333}
 {"qid": "113", "query": "Functional renal inadequacy is associated with a heightened danger linked to the use of angiotensin-converting enzyme inhibitors.", "type": "both", "jaccard": 0.4667}
-{"qid": "115", "query": "Anthrax spores can be eliminated quickly following their dispersal.", "type": "lexical", "jaccard": 0.2}
 {"qid": "115", "query": "After anthrax spores are dispersed, they can be disposed of easily.", "type": "syntactic", "jaccard": 1.0}
 {"qid": "115", "query": "Following their dissemination, the disposal of anthrax spores is facilitated.", "type": "both", "jaccard": 0.2}
 {"qid": "118", "query": "Antibiotic-induced changes in the gut microbial community decrease susceptibility to Clostridium difficile.", "type": "lexical", "jaccard": 0.3333}
-{"qid": "118", "query": "Alterations in the gut microbiome induced by antibiotics decrease the susceptibility to Clostridium difficile.", "type": "syntactic", "jaccard": 0.4615}
 {"qid": "118", "query": "The susceptibility to Clostridium difficile is decreased by modifications in the gut microorganisms caused by antibiotics.", "type": "both", "jaccard": 0.1875}
 {"qid": "124", "query": "Antiretroviral treatment decreases rates of tuberculosis across a wide variety of CD4 strata.", "type": "lexical", "jaccard": 0.4286}
 {"qid": "124", "query": "Across a broad range of CD4 strata, the rates of tuberculosis are reduced by antiretroviral therapy.", "type": "syntactic", "jaccard": 0.8182}
@@ -91,13 +87,10 @@
 {"qid": "185", "query": "Breast cancer progression is solely governed by genetic elements.", "type": "lexical", "jaccard": 0.2727}
 {"qid": "185", "query": "Genetic factors exclusively determine breast cancer development.", "type": "syntactic", "jaccard": 0.75}
 {"qid": "185", "query": "The progression of breast cancer is solely governed by genetic elements.", "type": "both", "jaccard": 0.2727}
-{"qid": "198", "query": "CCL19 is nonexistent within draining lymph nodes.", "type": "lexical", "jaccard": 0.25}
 {"qid": "198", "query": "Draining lymph nodes do not contain CCL19.", "type": "syntactic", "jaccard": 0.1111}
-{"qid": "198", "query": "CCL19 is undetectable in draining lymph nodes.", "type": "both", "jaccard": 0.125}
 {"qid": "208", "query": "Breast cancer is not associated with CHEK2.", "type": "syntactic", "jaccard": 1.0}
 {"qid": "208", "query": "There is no connection between CHEK2 and breast cancer.", "type": "both", "jaccard": 0.4286}
 {"qid": "212", "query": "Circumferential regression is linked with a greater degree of methylation aging.", "type": "lexical", "jaccard": 0.0909}
-{"qid": "212", "query": "Methylation age is associated with cellular reprogramming.", "type": "syntactic", "jaccard": 0.4286}
 {"qid": "212", "query": "Circumferential regression is associated with greater methylation aging.", "type": "both", "jaccard": 0.2222}
 {"qid": "213", "query": "C-reactive protein is not indicative of postoperative mortality following CABG surgery.", "type": "lexical", "jaccard": 0.375}
 {"qid": "213", "query": "CABG surgery postoperative mortality is not predicted by CRP levels.", "type": "syntactic", "jaccard": 0.4286}
@@ -106,17 +99,13 @@
 {"qid": "216", "query": "Th2 cell expression of CX3CR1 hampers T cell persistence", "type": "both", "jaccard": 0.3333}
 {"qid": "217", "query": "The presence of CX3CR1 on Th2 cells facilitates T cell persistence", "type": "lexical", "jaccard": 0.4444}
 {"qid": "217", "query": "Th2 cells expressing CX3CR1 facilitate the survival of T cells", "type": "syntactic", "jaccard": 0.5}
-{"qid": "217", "query": "Th2 cell persistence is facilitated by the presence of CX3CR1 on these cells", "type": "both", "jaccard": 0.4444}
 {"qid": "218", "query": "CX3CR1 on Th2 cells fosters respiratory tract inflammation.", "type": "lexical", "jaccard": 0.4444}
 {"qid": "218", "query": "Th2 cells that have CX3CR1 promote airway inflammation.", "type": "syntactic", "jaccard": 0.7143}
 {"qid": "219", "query": "Airway inflammation is suppressed by CX3CR1 on Th2 cells.", "type": "syntactic", "jaccard": 0.7143}
-{"qid": "230", "query": "Individuals with the mutation in the alcohol aldehyde dehydrogenase gene consume less than those without the mutation.", "type": "lexical", "jaccard": 0.3571}
 {"qid": "230", "query": "Non-carriers of the alcohol aldehyde dehydrogenase deficiency mutation drink more than carriers.", "type": "syntactic", "jaccard": 0.7273}
-{"qid": "230", "query": "Carriers of the mutation for the enzyme alcohol aldehyde dehydrogenase consume less alcohol than individuals who do not carry this mutation.", "type": "both", "jaccard": 0.4}
 {"qid": "232", "query": "Cataracts and trachoma are the main reason for blindness in Southern Sudan.", "type": "lexical", "jaccard": 0.4}
 {"qid": "232", "query": "Blindness in Southern Sudan is primarily caused by cataracts and trachoma.", "type": "syntactic", "jaccard": 0.4}
 {"qid": "232", "query": "Cataracts and trachoma are the main causes of blindness in Southern Sudan.", "type": "both", "jaccard": 0.4}
-{"qid": "233", "query": "Galliformes somatic cells exhibit autonomous sex determination.", "type": "syntactic", "jaccard": 0.6}
 {"qid": "236", "query": "Cellular self-determination of sex in somatic cells takes place in Passeriformes.", "type": "lexical", "jaccard": 0.4167}
 {"qid": "236", "query": "Passeriformes exhibit cell autonomous sex determination in their somatic cells.", "type": "syntactic", "jaccard": 0.7778}
 {"qid": "237", "query": "Bacteria lacking clpC exhibit a deficiency in sporulation effectiveness in Bacillus subtilis.", "type": "lexical", "jaccard": 0.4167}
@@ -132,9 +121,6 @@
 {"qid": "249", "query": "Chenodeoxycholic acid therapy decreases total-body energy outlay.", "type": "lexical", "jaccard": 0.2308}
 {"qid": "249", "query": "The administration of chenodeoxycholic acid decreases energy expenditure throughout the entire body.", "type": "syntactic", "jaccard": 0.3077}
 {"qid": "249", "query": "The entire body's energy outlay is decreased by the administration of chenodeoxycholic acid therapy.", "type": "both", "jaccard": 0.2143}
-{"qid": "261", "query": "Chronic aerobic physical activity changes endothelial function, enhancing vasodilating processes controlled by nitric oxide.", "type": "lexical", "jaccard": 0.2632}
-{"qid": "261", "query": "Endothelial function is altered by chronic aerobic exercise, which improves mechanisms of vasodilation that are mediated by nitric oxide.", "type": "syntactic", "jaccard": 0.4375}
-{"qid": "261", "query": "Chronic aerobic physical activity changes endothelial function, thereby enhancing mechanisms of vasodilation that are mediated by nitric oxide.", "type": "both", "jaccard": 0.3158}
 {"qid": "268", "query": "Exposure to cold temperatures enhances the activation of brown adipose tissue.", "type": "lexical", "jaccard": 0.1818}
 {"qid": "268", "query": "BAT recruitment is increased by cold exposure.", "type": "syntactic", "jaccard": 0.6667}
 {"qid": "268", "query": "Cold exposure enhances the activation of brown adipose tissue recruitment.", "type": "both", "jaccard": 0.3}
@@ -152,12 +138,7 @@
 {"qid": "295", "query": "Communication between dendritic cells and innate lymphoid cells is crucial in the control of intestinal balance.", "type": "lexical", "jaccard": 0.3333}
 {"qid": "295", "query": "Dendritic cells and innate lymphoid cells communicate with each other, which is essential for regulating intestinal homeostasis.", "type": "syntactic", "jaccard": 0.4}
 {"qid": "295", "query": "The equilibrium of the intestine is controlled by the interaction between innate lymphoid cells and dendritic cells.", "type": "both", "jaccard": 0.2667}
-{"qid": "298", "query": "Cytochrome c is discharged from the mitochondrial intermembrane compartment to the cytosol during programmed cell death.", "type": "lexical", "jaccard": 0.3846}
 {"qid": "298", "query": "During apoptosis, cytochrome c is released from the mitochondrial intermembrane space into the cytosol.", "type": "syntactic", "jaccard": 1.0}
-{"qid": "298", "query": "During programmed cell death, cytochrome c is discharged from the mitochondrial intermembrane compartment into the cytosol.", "type": "both", "jaccard": 0.3846}
-{"qid": "300", "query": "Cytosolic proteins attach to iron-regulated regions on mRNAs encoding DMT1.", "type": "lexical", "jaccard": 0.3333}
-{"qid": "300", "query": "Iron-responsive elements on mRNAs coding for DMT1 are bound to by cytosolic proteins.", "type": "syntactic", "jaccard": 0.6667}
-{"qid": "300", "query": "The attachment of cytosolic proteins to iron-sensitive regions on mRNAs is a mechanism by which mRNAs coding for DMT1 are regulated.", "type": "both", "jaccard": 0.375}
 {"qid": "303", "query": "The MHM region epigenetically regulates the sex-determining gene DMRT1.", "type": "syntactic", "jaccard": 0.7778}
 {"qid": "312", "query": "The construction of new sequence data assemblies contains more detailed contig components than unassembled sequence data.", "type": "lexical", "jaccard": 0.25}
 {"qid": "312", "query": "Sequence data assembled de novo has more specific contigs than unassembled sequence data.", "type": "syntactic", "jaccard": 0.8}
@@ -179,20 +160,16 @@
 {"qid": "354", "query": "The downregulation and aberrant localization of Scribble inhibit the processes of cellular transformation and mammary carcinogenesis.", "type": "both", "jaccard": 0.2857}
 {"qid": "362", "query": "During the initial primary antibody response, activated B cells move towards the inner and outer paracortical zones where oxysterol formation is produced by stromal cells.", "type": "lexical", "jaccard": 0.4783}
 {"qid": "362", "query": "Activated B cells migrate towards the inner and outer paracortical zones where oxysterol formation is produced by stromal cells during the initial primary antibody response.", "type": "syntactic", "jaccard": 0.5455}
-{"qid": "380", "query": "Boosted initial release of inflammatory signaling molecules enhances antiviral outcomes in the lungs.", "type": "lexical", "jaccard": 0.0556}
 {"qid": "380", "query": "In the lung, enhanced production of inflammatory chemokines early on improves viral control.", "type": "syntactic", "jaccard": 1.0}
-{"qid": "380", "query": "Enhanced initial release of inflammatory signaling molecules in the lung results in improved viral suppression.", "type": "both", "jaccard": 0.25}
 {"qid": "384", "query": "Low economic settings have a more prevalent epidemiological disease burden from noncommunicable diseases.", "type": "syntactic", "jaccard": 1.0}
 {"qid": "385", "query": "A cancer model system is modified by epigenetic modulating agents (EMAs) to modulate antitumor immune response.", "type": "syntactic", "jaccard": 0.9167}
 {"qid": "385", "query": "Epigenetic modifying substances induce modulation of antitumor immune reactions in a cancer model system.", "type": "both", "jaccard": 0.375}
 {"qid": "386", "query": "Mistakes in peripheral intravenous drug administration are most prevalent during rapid infusion and multi-step medication preparations.", "type": "lexical", "jaccard": 0.3158}
 {"qid": "386", "query": "Rapid infusion and multi-step medication preparations are when errors in peripheral IV medication administration are most common.", "type": "syntactic", "jaccard": 0.5}
-{"qid": "386", "query": "During rapid infusion and multi-step medication preparations, mistakes in peripheral intravenous drug administration are most prevalent.", "type": "both", "jaccard": 0.3158}
 {"qid": "388", "query": "The expression of IBP in bacteria is decreased by ethanol stress.", "type": "syntactic", "jaccard": 0.7143}
 {"qid": "388", "query": "Exposure to ethanol reduces the expression of IBP in bacterial cells.", "type": "both", "jaccard": 0.3}
 {"qid": "399", "query": "Anxiety prevalence is related to exposure to fine particulate air pollution.", "type": "syntactic", "jaccard": 0.7778}
 {"qid": "410", "query": "Febrile convulsions elevate the threshold for the onset of epilepsy.", "type": "lexical", "jaccard": 0.3333}
-{"qid": "410", "query": "Epilepsy development is elevated by the presence of febrile seizures.", "type": "syntactic", "jaccard": 0.5}
 {"qid": "410", "query": "Fever-induced seizures lead to an elevated threshold for epilepsy development.", "type": "both", "jaccard": 0.4}
 {"qid": "411", "query": "Epilepsy development is facilitated by a reduced threshold, which is caused by febrile seizures.", "type": "syntactic", "jaccard": 0.5556}
 {"qid": "411", "query": "Febrile convulsions facilitate the development of epilepsy.", "type": "both", "jaccard": 0.375}
@@ -214,12 +191,9 @@
 {"qid": "443", "query": "Hematopoietic stem cell (HSC) function is reliant on GATA-3.", "type": "syntactic", "jaccard": 0.7778}
 {"qid": "443", "query": "The functionality of hematopoietic stem cells (HSC) relies heavily on GATA-3.", "type": "both", "jaccard": 0.4167}
 {"qid": "452", "query": "Cells that are genetically identical exhibit expression of genes that does not vary significantly.", "type": "syntactic", "jaccard": 0.5}
-{"qid": "452", "query": "Cells that are genetically identical exhibit minimal variation in gene expression.", "type": "both", "jaccard": 0.4167}
 {"qid": "475", "query": "Cells have one of their primary glycometabolic pathways in glycolysis.", "type": "syntactic", "jaccard": 1.0}
 {"qid": "475", "query": "Glycolysis constitutes one of the main glycometabolic processes in cells.", "type": "both", "jaccard": 0.4444}
-{"qid": "478", "query": "Golli-lacking T-cells tend to differentiate into an anergic state in the adaptive immune reaction when there are augmented levels of calcium ions in the cytoplasm.", "type": "lexical", "jaccard": 0.3182}
 {"qid": "478", "query": "In the adaptive immune response, Golli-deficient T-cells tend to differentiate into an anergic phenotype when Ca2+ levels in the cytosol are elevated.", "type": "syntactic", "jaccard": 0.75}
-{"qid": "478", "query": "T-cells that lack Golli preferentially differentiate into an anergic state in the adaptive immune response when there is an increase in the concentration of Ca2+ ions within the cytosol.", "type": "both", "jaccard": 0.4286}
 {"qid": "491", "query": "Mutant carriers of the HNF4A mutation can develop diabetes by the age of 14 years.", "type": "syntactic", "jaccard": 0.6364}
 {"qid": "501", "query": "Headaches show no correlation with cognitive decline.", "type": "lexical", "jaccard": 0.2222}
 {"qid": "501", "query": "Cognitive impairment is not associated with headaches.", "type": "syntactic", "jaccard": 0.6667}
@@ -232,10 +206,7 @@
 {"qid": "508", "query": "Hematopoietic Stem Cell separation attains a level of purity of as much as 50%", "type": "lexical", "jaccard": 0.3846}
 {"qid": "508", "query": "Purification of Hematopoietic Stem Cells reaches a purity rate of up to 50%", "type": "syntactic", "jaccard": 0.8}
 {"qid": "508", "query": "Separation of Hematopoietic Stem Cells achieves a level of purity of up to 50%", "type": "both", "jaccard": 0.3846}
-{"qid": "513", "query": "Excessive cardiopulmonary exertion results in elevated mortality rates.", "type": "lexical", "jaccard": 0.1667}
 {"qid": "513", "query": "Cardiopulmonary fitness at a high level results in an increased mortality rate.", "type": "syntactic", "jaccard": 0.6667}
-{"qid": "513", "query": "High levels of cardiopulmonary exertion lead to higher mortality rates.", "type": "both", "jaccard": 0.25}
-{"qid": "514", "query": "Subjects with 25(OH)D levels above 75 nmol/liter do not require high dietary calcium intakes for the prevention of secondary hyperparathyroidism.", "type": "syntactic", "jaccard": 0.8333}
 {"qid": "516", "query": "Elevated levels of C-reactive protein diminish the incidence of flare-ups in chronic obstructive pulmonary disease (COPD).", "type": "lexical", "jaccard": 0.3158}
 {"qid": "516", "query": "Chronic obstructive pulmonary disease (COPD) exacerbations are reduced in risk by high levels of CRP.", "type": "syntactic", "jaccard": 0.8333}
 {"qid": "516", "query": "The elevated levels of C-reactive protein in patients with chronic obstructive pulmonary disease (COPD) diminish the incidence of flare-ups.", "type": "both", "jaccard": 0.3}
@@ -245,14 +216,11 @@
 {"qid": "525", "query": "Histone demethylase engagement and a brief reduction in histone methylation levels are essential for ligand-induced transcription activation by nuclear receptors.", "type": "lexical", "jaccard": 0.35}
 {"qid": "525", "query": "The ligand-dependent induction of transcription by nuclear receptors necessitates histone demethylase recruitment and a transient decrease in histone methylation.", "type": "syntactic", "jaccard": 0.8571}
 {"qid": "525", "query": "Nuclear receptor-mediated transcription activation necessitates histone demethylase engagement and a temporary decrease in histone methylation levels.", "type": "both", "jaccard": 0.3}
-{"qid": "527", "query": "The prevention of oxidative stress is achieved by deleting the murine Sbds gene from MPCs that express osterix.", "type": "syntactic", "jaccard": 0.3684}
 {"qid": "528", "query": "HAM/TSP patients infected with the human T-lymphotropic virus type-I generate IgG antibodies that cross-react with a dominant antigenic site in Tax.", "type": "lexical", "jaccard": 0.4444}
-{"qid": "528", "query": "Tax is recognized by IgG antibodies that cross-react and are produced by HAM/TSP patients infected with the human T-lymphotropic virus type-I.", "type": "syntactic", "jaccard": 0.48}
 {"qid": "528", "query": "HAM/TSP patients infected with the human T-lymphotropic virus type-I generate IgG antibodies that cross-react with a dominant Tax antigenic site.", "type": "both", "jaccard": 0.4444}
 {"qid": "532", "query": "Femoropopliteal bypass thrombosis rates decrease with hyperfibrinogenemia.", "type": "syntactic", "jaccard": 0.7143}
 {"qid": "533", "query": "Elevated fibrinogen levels increase the incidence of femoropopliteal bypass thrombosis.", "type": "lexical", "jaccard": 0.2727}
 {"qid": "533", "query": "The rates of femoropopliteal bypass thrombosis are increased by hyperfibrinogenemia.", "type": "syntactic", "jaccard": 0.7143}
-{"qid": "533", "query": "Fibrinogenemia elevates the frequency of femoropopliteal bypass thrombosis occurrences.", "type": "both", "jaccard": 0.3}
 {"qid": "535", "query": "Hypertension is commonly found in type 1 diabetes sufferers.", "type": "lexical", "jaccard": 0.4}
 {"qid": "535", "query": "Patients with type 1 diabetes frequently have hypertension.", "type": "syntactic", "jaccard": 0.8571}
 {"qid": "535", "query": "Type 1 diabetes patients are often found to have high blood pressure.", "type": "both", "jaccard": 0.3333}
@@ -269,8 +237,6 @@
 {"qid": "551", "query": "The transfer of the T cell receptor signal from the echo-domain to the cytoplasmic tail of the T cell receptor is prevented by ITAM phosphorylation.", "type": "syntactic", "jaccard": 0.7692}
 {"qid": "552", "query": "The duodenal mucosa accumulates IgA plasma cells specific for transglutaminase 2 upon the commencement of a gluten-free diet.", "type": "syntactic", "jaccard": 0.8}
 {"qid": "554", "query": "Immune complex-activated cell demise results in the external discharge of neutrophil protein HMGB1.", "type": "lexical", "jaccard": 0.375}
-{"qid": "554", "query": "The external release of HMGB1 protein by cells undergoing death triggered by immune complexes occurs.", "type": "syntactic", "jaccard": 0.375}
-{"qid": "554", "query": "The external discharge of HMGB1 protein is the consequence of cell demise initiated by immune complexes.", "type": "both", "jaccard": 0.2353}
 {"qid": "560", "query": "Th17 cells and iTregs, which are inflammatory and anti-inflammatory respectively, are developed as a result of immune responses.", "type": "syntactic", "jaccard": 0.7273}
 {"qid": "569", "query": "Adult tissue contains mostly memory T cells.", "type": "syntactic", "jaccard": 0.5714}
 {"qid": "575", "query": "In cultivated populations of Saccharomyces cerevisiae, complete chromosome abnormality is extremely rare.", "type": "lexical", "jaccard": 0.3077}
@@ -347,7 +313,6 @@
 {"qid": "728", "query": "Monocytes with high Ly6C expression possess a diminished inflammatory potential compared to those with low Ly6C expression.", "type": "lexical", "jaccard": 0.2143}
 {"qid": "728", "query": "Monocytes with low Ly6C expression have a greater inflammatory capacity than those with high Ly6C expression.", "type": "syntactic", "jaccard": 0.3636}
 {"qid": "728", "query": "Monocytes with low Ly6C expression have a higher inflammatory potential than those with high Ly6C expression.", "type": "both", "jaccard": 0.25}
-{"qid": "729", "query": "Splenomegaly is noted in transgenic mouse lacking the SHP-2 ERK pathway.", "type": "lexical", "jaccard": 0.3846}
 {"qid": "729", "query": "A knockin mouse lacking the SHP-2 MAPK pathway displays lymphadenopathy.", "type": "syntactic", "jaccard": 0.8}
 {"qid": "742", "query": "Myocardial infarction is not protected against by macrolides.", "type": "syntactic", "jaccard": 0.4444}
 {"qid": "743", "query": "Myocardial infarction is protected against by macrolides.", "type": "syntactic", "jaccard": 0.6667}
@@ -356,7 +321,6 @@
 {"qid": "744", "query": "Macropinocytosis contributes to a cell's inventory of amino acids through the intracellular incorporation of proteins.", "type": "both", "jaccard": 0.4615}
 {"qid": "756", "query": "Numerous proteins in human cells can undergo post-translational alteration at lysine residues through acetylation.", "type": "lexical", "jaccard": 0.4667}
 {"qid": "756", "query": "Human cells contain many proteins that can be modified post-translationally at lysine residues via acetylation.", "type": "syntactic", "jaccard": 0.9167}
-{"qid": "759", "query": "Artemisinin-based combination therapy surpasses nongametocytocidal drugs in predicting a substantial effect on decreasing malaria transmission.", "type": "lexical", "jaccard": 0.381}
 {"qid": "759", "query": "Malaria transmission is dramatically decreased by the use of Artemisinin-based combination therapy over nongametocytocidal drugs, according to mathematical models.", "type": "syntactic", "jaccard": 0.55}
 {"qid": "759", "query": "Artemisinin-based combination therapy has a considerable impact in lowering malaria transmission when used instead of nongametocytocidal medications, according to computational models.", "type": "both", "jaccard": 0.3913}
 {"qid": "768", "query": "Thiopurine methyltransferase (TPMT) converts mercaptopurine into the inactive methylmercaptopurine.", "type": "syntactic", "jaccard": 0.5556}
@@ -366,17 +330,11 @@
 {"qid": "775", "query": "Mice impaired in DNA polymerase I display heightened susceptibility to ionizing radiation.", "type": "lexical", "jaccard": 0.2941}
 {"qid": "775", "query": "Ionizing radiation is more damaging to mice that are defective for DNA polymerase I.", "type": "syntactic", "jaccard": 0.4}
 {"qid": "775", "query": "Mice that are deficient in DNA polymerase I are more vulnerable to ionizing radiation.", "type": "both", "jaccard": 0.3125}
-{"qid": "781", "query": "Experimental autoimmune myocarditis shows high resistance in mice that are deficient in Interferon-γ or its receptor.", "type": "syntactic", "jaccard": 0.6667}
 {"qid": "783", "query": "The induction of EAM with α-MyHC/CFA does not affect mice that lack IFN-γ or its receptor.", "type": "syntactic", "jaccard": 0.4615}
 {"qid": "784", "query": "MicroRNA is implicated in the modulation of Neural Stem Cell (NSC) differentiation and growth dynamic equilibrium.", "type": "lexical", "jaccard": 0.4667}
 {"qid": "784", "query": "The dynamic homeostasis of Neural Stem Cell (NSC) differentiation and proliferation is regulated by microRNA", "type": "syntactic", "jaccard": 0.75}
 {"qid": "784", "query": "MicroRNA modulates the dynamic equilibrium of NSC growth and differentiation.", "type": "both", "jaccard": 0.2857}
 {"qid": "785", "query": "Microarray data from cultured combinations of serotypes show little agreement with microarray data from unaltered mixtures.", "type": "lexical", "jaccard": 0.1875}
-{"qid": "785", "query": "Microarray results from uncultured mixtures do not correlate well with microarray results from culture-amplified mixtures of serotypes.", "type": "syntactic", "jaccard": 0.7273}
-{"qid": "785", "query": "Culture-amplified mixtures of serotypes yield microarray data that is not highly comparable with microarray data from unaltered mixtures.", "type": "both", "jaccard": 0.3333}
-{"qid": "793", "query": "Mitochondria are not implicated in programmed cell death.", "type": "lexical", "jaccard": 0.125}
-{"qid": "793", "query": "Apoptosis does not involve mitochondria.", "type": "syntactic", "jaccard": 0.4}
-{"qid": "793", "query": "Programmed cell death does not involve mitochondria.", "type": "both", "jaccard": 0.125}
 {"qid": "800", "query": "Altering the epigenetic landscape in the brain influences the typical human aging process by impacting specific genes linked to neural development.", "type": "lexical", "jaccard": 0.2174}
 {"qid": "800", "query": "The normal human aging process is influenced by the brain's epigenome modification, which affects certain genes linked to neurogenesis.", "type": "syntactic", "jaccard": 0.625}
 {"qid": "800", "query": "The typical human aging process is influenced by the brain's epigenetic landscape through an effect on specific genes related to neural development.", "type": "both", "jaccard": 0.2857}
@@ -384,24 +342,18 @@
 {"qid": "805", "query": "The spread of cancer cells is suppressed by monoclonal antibody targeting of N-cadherin.", "type": "syntactic", "jaccard": 0.4545}
 {"qid": "805", "query": "Targeting N-cadherin with monoclonal antibodies prevents cancer from spreading.", "type": "both", "jaccard": 0.3636}
 {"qid": "808", "query": "Okazaki fragments have most termination events that are sequence specific.", "type": "syntactic", "jaccard": 1.0}
-{"qid": "811", "query": "Mutant mice deficient in SVCT2 exhibit significantly elevated ascorbic acid concentrations in both cerebral and suprarenal tissues.", "type": "lexical", "jaccard": 0.3}
 {"qid": "811", "query": "Ascorbic acid levels are greatly increased in both the brain and adrenals of mice lacking SVCT2.", "type": "syntactic", "jaccard": 0.9167}
-{"qid": "811", "query": "Mice deficient in SVCT2 exhibit significantly elevated ascorbic acid levels in cerebral and adrenal tissues.", "type": "both", "jaccard": 0.2632}
 {"qid": "814", "query": "Alterations in G-beta protein GNB2 are prevalent in numerous malignancies, leading to the disruption of communication with G-alpha subunits and the concurrent triggering of the AKT pathway.", "type": "lexical", "jaccard": 0.3077}
 {"qid": "814", "query": "The presence of mutations in the GNB2 gene encoding G-beta protein in many cancers leads to the loss of interaction with G-alpha subunits and the activation of the AKT pathway.", "type": "syntactic", "jaccard": 0.6667}
 {"qid": "814", "query": "Numerous malignancies harbor alterations in G-beta protein GNB2, which disrupt communication with G-alpha subunits and concurrently trigger the AKT pathway activation.", "type": "both", "jaccard": 0.36}
 {"qid": "820", "query": "Transcription start site identification success is increased by N-terminal cleavage.", "type": "syntactic", "jaccard": 0.5}
-{"qid": "821", "query": "C-terminal cleavage does not enhance the ability to identify transcription start sites.", "type": "lexical", "jaccard": 0.3571}
 {"qid": "821", "query": "Success in identifying transcription start sites is reduced by N-terminal cleavage.", "type": "syntactic", "jaccard": 0.8}
-{"qid": "823", "query": "Zidovudine resistance is caused by N348I mutations.", "type": "syntactic", "jaccard": 0.5714}
 {"qid": "823", "query": "The occurrence of N348I mutations results in a state of resistance to zidovudine, which is commonly referred to as AZT.", "type": "both", "jaccard": 0.4545}
 {"qid": "830", "query": "LATS1/2 kinases activated by Merlin (NF2) cause the phosphorylation and subsequent cytoplasmic sequestration of YAP in Drosophila.", "type": "syntactic", "jaccard": 0.7333}
 {"qid": "830", "query": "NF2 (Merlin) activation leads to the phosphorylation and subsequent cytoplasmic confinement of YAP in Drosophila through the initiation of LATS1/2 kinase activity.", "type": "both", "jaccard": 0.4737}
 {"qid": "831", "query": "In Drosophila, YAP phosphorylation and subsequent cytoplasmic sequestration are prevented by NF2 (Merlin).", "type": "syntactic", "jaccard": 0.8}
 {"qid": "832", "query": "Ca2+ mobilization, mediated by IP3R, is required for NFAT4 activation.", "type": "syntactic", "jaccard": 0.75}
 {"qid": "834", "query": "NOX2-unrelated pathways can produce peroxynitrite by interacting with nitrogen intermediates.", "type": "lexical", "jaccard": 0.4545}
-{"qid": "834", "query": "Nitrogen intermediates can generate peroxynitrite through pathways that do not involve NOX2.", "type": "syntactic", "jaccard": 0.6}
-{"qid": "834", "query": "Peroxynitrite can be produced by pathways that do not involve NOX2 through interactions with nitrogen intermediates.", "type": "both", "jaccard": 0.4167}
 {"qid": "837", "query": "NR5A2 plays a significant role in the formation of endometrial tissues.", "type": "lexical", "jaccard": 0.3333}
 {"qid": "837", "query": "The development of endometrial tissues is facilitated by NR5A2.", "type": "syntactic", "jaccard": 0.6667}
 {"qid": "837", "query": "NR5A2's involvement is crucial in the formation of endometrial tissues.", "type": "both", "jaccard": 0.375}
@@ -414,8 +366,6 @@
 {"qid": "847", "query": "High concentrations of new drugs for tuberculosis often do not penetrate the necrotic portion of a tuberculosis lesion.", "type": "syntactic", "jaccard": 1.0}
 {"qid": "847", "query": "In high concentrations, novel medications for tuberculosis frequently fail to infiltrate the necrotic segment of a tuberculosis lesion.", "type": "both", "jaccard": 0.2941}
 {"qid": "852", "query": "Application of non-invasive ventilation should be diminished if there is an insufficient reaction to standard therapy.", "type": "lexical", "jaccard": 0.2}
-{"qid": "852", "query": "Conventional treatment that does not elicit a satisfactory response warrants a decrease in the use of non-invasive ventilation.", "type": "syntactic", "jaccard": 0.5}
-{"qid": "852", "query": "A decrease in the application of non-invasive ventilation is advisable if standard therapy does not result in an adequate outcome.", "type": "both", "jaccard": 0.1667}
 {"qid": "859", "query": "RUNX1's normal expression has the effect of promoting tumors.", "type": "syntactic", "jaccard": 0.5}
 {"qid": "870", "query": "Excess body weight reduces overall well-being.", "type": "lexical", "jaccard": 0.0}
 {"qid": "870", "query": "Life quality decreases with obesity.", "type": "syntactic", "jaccard": 1.0}
@@ -424,7 +374,6 @@
 {"qid": "873", "query": "Environmental factors alone determine obesity.", "type": "syntactic", "jaccard": 0.4286}
 {"qid": "873", "query": "Exclusively, external influences determine obesity.", "type": "both", "jaccard": 0.1111}
 {"qid": "879", "query": "Functional peptides are not produced by the occupation of ribosomes by IncRNAs.", "type": "syntactic", "jaccard": 0.5556}
-{"qid": "879", "query": "The occupation of ribosomes by IncRNAs results in the non-production of functional peptides.", "type": "both", "jaccard": 0.3636}
 {"qid": "880", "query": "IncRNAs occupying ribosomes reflect 5 prime untranslated regions", "type": "lexical", "jaccard": 0.25}
 {"qid": "880", "query": "5 prime untranslated regions are reflected by ribosomes occupied by IncRNAs", "type": "syntactic", "jaccard": 0.25}
 {"qid": "880", "query": "Ribosomes occupied by IncRNAs reflect 5 prime untranslated regions", "type": "both", "jaccard": 0.25}
@@ -462,7 +411,6 @@
 {"qid": "960", "query": "A Polymeal diet decreases cardiovascular death rates.", "type": "lexical", "jaccard": 0.2222}
 {"qid": "960", "query": "Cardiovascular mortality is decreased by Polymeal nutrition.", "type": "syntactic", "jaccard": 0.6667}
 {"qid": "960", "query": "Polymeal consumption decreases mortality due to cardiovascular disease.", "type": "both", "jaccard": 0.3333}
-{"qid": "967", "query": "CK-666 pretreatment impacts lamelliopodia development", "type": "lexical", "jaccard": 0.3636}
 {"qid": "967", "query": "Lamelliopodia formation is affected by pre-treatment with the Arp2/3 inhibitor CK-666.", "type": "syntactic", "jaccard": 0.5833}
 {"qid": "967", "query": "CK-666 pretreatment impacts the development of lamelliopodia", "type": "both", "jaccard": 0.3636}
 {"qid": "971", "query": "Conventional cytology has lower longitudinal sensitivity than primary cervical cancer screening with HPV detection to detect cervical intraepithelial neoplasia grade 2.", "type": "syntactic", "jaccard": 0.8824}
@@ -487,7 +435,6 @@
 {"qid": "1024", "query": "Recurrent mutations happen often within CTCF anchor locations near oncogenes.", "type": "lexical", "jaccard": 0.4286}
 {"qid": "1024", "query": "Frequent recurrent mutations occur in CTCF anchor sites near oncogenes.", "type": "syntactic", "jaccard": 0.5833}
 {"qid": "1029", "query": "Decreased sensitivity to interleukin-2 in regulatory T cells is linked to increased immunity to autoimmune conditions such as Type 1 Diabetes.", "type": "lexical", "jaccard": 0.4}
-{"qid": "1029", "query": "The association of regulatory T cells with reduced responsiveness to interleukin-2 is greater in individuals with greater resistance to autoimmune diseases such as Type 1 Diabetes.", "type": "syntactic", "jaccard": 0.8125}
 {"qid": "1029", "query": "A link exists between diminished reactivity to interleukin-2 in regulatory T cells and heightened immunity to autoimmune disorders such as Type 1 Diabetes.", "type": "both", "jaccard": 0.381}
 {"qid": "1041", "query": "The replacement of histone H2A with H2A.Z stabilizes plus-one nucleosomes in yeasts, thus slowing gene activation.", "type": "syntactic", "jaccard": 0.5}
 {"qid": "1049", "query": "Ribosomal disorders exhibit a minimal level of cellular and tissue particular pathology.", "type": "lexical", "jaccard": 0.1429}
@@ -513,22 +460,17 @@
 {"qid": "1110", "query": "Inadequate nutrition is not indicative of long-term illness", "type": "lexical", "jaccard": 0.1818}
 {"qid": "1110", "query": "Persistent disease is not indicated by suboptimal nutrition.", "type": "syntactic", "jaccard": 0.5}
 {"qid": "1110", "query": "Substandard nutrition does not signify the presence of long-term illness", "type": "both", "jaccard": 0.1667}
-{"qid": "1121", "query": "Neuronal interaction boosts local secretion of brain-derived neurotrophic factor from postsynaptic neuronal appendages.", "type": "lexical", "jaccard": 0.375}
 {"qid": "1121", "query": "The local release of brain-derived neurotrophic factor is enhanced by synaptic activity from postsynaptic dendrites.", "type": "syntactic", "jaccard": 0.8333}
-{"qid": "1130", "query": "T regulatory cells, specifically those deficient in αvβ8, exhibit enhanced proficiency in suppressing pathogenic T-cell responses during active inflammatory conditions.", "type": "lexical", "jaccard": 0.4286}
 {"qid": "1130", "query": "During active inflammation, T regulatory cells lacking αvβ8 are more adept at suppressing pathogenic T-cell responses.", "type": "syntactic", "jaccard": 0.9286}
 {"qid": "1130", "query": "T regulatory cells lacking αvβ8 exhibit superior ability to suppress pathogenic T-cell responses during active inflammatory conditions.", "type": "both", "jaccard": 0.45}
 {"qid": "1132", "query": "The formation of the immunologic synapse requires TCR/CD3 microdomains to activate T cells.", "type": "syntactic", "jaccard": 0.6364}
 {"qid": "1132", "query": "TCR/CD3 microdomains are necessary to establish the immunologic synapse that triggers T cell activation.", "type": "both", "jaccard": 0.3571}
-{"qid": "1137", "query": "TNFAIP3 acts as an oncogene inhibitor in glioblastoma.", "type": "lexical", "jaccard": 0.2857}
 {"qid": "1137", "query": "Glioblastoma contains TNFAIP3, which functions as a tumor suppressor.", "type": "syntactic", "jaccard": 0.6667}
 {"qid": "1137", "query": "In glioblastoma, TNFAIP3 operates as a cancer-preventing factor.", "type": "both", "jaccard": 0.25}
 {"qid": "1140", "query": "Administering 400mg of α-tocopheryl acetate facilitates the prevention of prostate cancer.", "type": "lexical", "jaccard": 0.4545}
 {"qid": "1140", "query": "The administration of 400mg of α-tocopheryl acetate aids in the prevention of prostate cancer.", "type": "syntactic", "jaccard": 0.4545}
 {"qid": "1140", "query": "The prevention of prostate cancer is facilitated by the administration of 400mg of α-tocopheryl acetate.", "type": "both", "jaccard": 0.4545}
-{"qid": "1144", "query": "The incidence rate of type II diabetes in India was unaffected by the taxation of sugar-sweetened beverages.", "type": "syntactic", "jaccard": 0.7692}
 {"qid": "1146", "query": "Educational institutions do not offer superior treatment compared to non-instructional healthcare facilities.", "type": "lexical", "jaccard": 0.125}
-{"qid": "1146", "query": "Non-teaching hospitals do not provide care as good as that of teaching hospitals.", "type": "syntactic", "jaccard": 0.75}
 {"qid": "1146", "query": "Compared to non-instructional healthcare facilities, the care offered by educational institutions is not superior.", "type": "both", "jaccard": 0.2}
 {"qid": "1150", "query": "The development of acute myelogenous leukemia is caused by Tetraspanin-3.", "type": "syntactic", "jaccard": 0.6667}
 {"qid": "1163", "query": "The SSB has an alternative in the DdrB protein from Deinococcus radiodurans.", "type": "syntactic", "jaccard": 1.0}
@@ -536,7 +478,6 @@
 {"qid": "1175", "query": "Two N-terminal CARD domain structures are possessed by the PPR MDA5.", "type": "syntactic", "jaccard": 0.6}
 {"qid": "1179", "query": "A central DExD/H RNA helices domain is found in the PRR MDA5.", "type": "syntactic", "jaccard": 0.8889}
 {"qid": "1180", "query": "The pattern recognition receptor MDA5 functions as a detector of RNA virus infection.", "type": "lexical", "jaccard": 0.3636}
-{"qid": "1180", "query": "MDA5, a sensor for RNA virus infection, is a pattern recognition receptor.", "type": "syntactic", "jaccard": 0.5556}
 {"qid": "1180", "query": "MDA5 functions as a detector for RNA virus infections.", "type": "both", "jaccard": 0.3333}
 {"qid": "1185", "query": "If 7 percent of patients awaiting kidney transplants participate in the optimized national kidney paired donation program, the US healthcare system can save up to $750 million.", "type": "syntactic", "jaccard": 0.7273}
 {"qid": "1187", "query": "Transcription factors and DNA-binding proteins that modulate target gene transcription interact with the YAP1 and TEAD complex, which translocates into the nucleus.", "type": "syntactic", "jaccard": 0.75}
@@ -547,7 +488,6 @@
 {"qid": "1196", "query": "The accessibility of secure locations for studying is effective at reducing homelessness.", "type": "lexical", "jaccard": 0.1667}
 {"qid": "1196", "query": "Safe places to study are effective in decreasing homelessness.", "type": "syntactic", "jaccard": 0.8571}
 {"qid": "1196", "query": "The accessibility of secure locations for studying effectively reduces homelessness.", "type": "both", "jaccard": 0.0769}
-{"qid": "1197", "query": "The presence of safe environments for studying is ineffective in reducing homelessness.", "type": "lexical", "jaccard": 0.1538}
 {"qid": "1197", "query": "Homelessness is not decreased by the availability of safe places to study.", "type": "syntactic", "jaccard": 0.6667}
 {"qid": "1197", "query": "The effectiveness of safe places to study is not successful in reducing homelessness.", "type": "both", "jaccard": 0.4545}
 {"qid": "1199", "query": "The advantages of colchicine were obtained through the effective extensive application of supplementary preventive measures like high-dose statins.", "type": "lexical", "jaccard": 0.25}
@@ -560,7 +500,6 @@
 {"qid": "1204", "query": "Quiescent hair follicle stem cells are found with the combination of H3K4me3 and H3K79me2.", "type": "syntactic", "jaccard": 1.0}
 {"qid": "1207", "query": "During hematopoietic differentiation, the myosin-II isoform composition switches from the polarizable B isoform to the more homogeneous A isoform.", "type": "syntactic", "jaccard": 0.8333}
 {"qid": "1213", "query": "The aberrant and prolonged stimulation of monocytes has adverse consequences in inflammatory disorders.", "type": "lexical", "jaccard": 0.2308}
-{"qid": "1213", "query": "Inflammatory diseases are characterized by the deleterious effects of the deregulated and prolonged activation of monocytes.", "type": "syntactic", "jaccard": 0.8889}
 {"qid": "1213", "query": "Deregulated and prolonged monocyte activation results in detrimental consequences in inflammatory disorders.", "type": "both", "jaccard": 0.3077}
 {"qid": "1216", "query": "The external portion of TMEM27 is split in human beta cells.", "type": "lexical", "jaccard": 0.4}
 {"qid": "1216", "query": "In human beta cells, the TMEM27 extracellular domain is cleaved.", "type": "syntactic", "jaccard": 1.0}
@@ -589,7 +528,6 @@
 {"qid": "1262", "query": "Error-prone is the repair of double-strand breaks in human DNA that are induced by Cas9.", "type": "syntactic", "jaccard": 1.0}
 {"qid": "1266", "query": "The danger of breast cancer in women who have given birth rises with the weight of the placenta in their pregnancies, and this correlation is most pronounced for premenopausal breast cancer.", "type": "lexical", "jaccard": 0.2857}
 {"qid": "1266", "query": "Among parous women, the association between placental weight of pregnancies and the risk of breast cancer is strongest for premenopausal breast cancer, and this risk increases with placental weight.", "type": "syntactic", "jaccard": 1.0}
-{"qid": "1266", "query": "Women who have given birth have a growing risk of breast cancer that is correlated with the weight of the placenta in their pregnancies, and this connection is most pronounced for breast cancer in women who have not yet entered menopause.", "type": "both", "jaccard": 0.24}
 {"qid": "1270", "query": "The danger of male inmates inflicting self-harm is a tenfold increase over that of female inmates.", "type": "lexical", "jaccard": 0.1333}
 {"qid": "1270", "query": "Compared to female prisoners, the risk of male prisoners harming themselves is ten times higher.", "type": "syntactic", "jaccard": 0.7778}
 {"qid": "1270", "query": "The danger of male inmates inflicting self-harm is ten times higher than that of female inmates.", "type": "both", "jaccard": 0.3077}
@@ -604,7 +542,6 @@
 {"qid": "1278", "query": "Cancer patients receiving co-IR blockade treatment do not experience any adverse autoimmune events.", "type": "syntactic", "jaccard": 0.7857}
 {"qid": "1278", "query": "The occurrence of adverse autoimmune responses is not induced by cancer therapy involving co-IR blockade.", "type": "both", "jaccard": 0.4118}
 {"qid": "1279", "query": "The administration of cancer therapy with co-IR blockade triggers severe immune system disorders.", "type": "lexical", "jaccard": 0.2353}
-{"qid": "1279", "query": "Co-IR blockade in cancer patients triggers severe autoimmune events.", "type": "syntactic", "jaccard": 0.5833}
 {"qid": "1279", "query": "Cancer therapy involving co-IR blockade triggers severe immune system disorders in patients.", "type": "both", "jaccard": 0.2941}
 {"qid": "1280", "query": "Urease maturation proteins encoded by the ureABIEFGH gene cluster are UreD/UreH, UreE, UreF, and UreG.", "type": "syntactic", "jaccard": 0.8462}
 {"qid": "1281", "query": "Nickel (II) ion induces the ureABIEFGH gene cluster.", "type": "syntactic", "jaccard": 0.75}
@@ -616,12 +553,10 @@
 {"qid": "1290", "query": "The use of statins correlates inversely with the incidence of hip fractures.", "type": "both", "jaccard": 0.3}
 {"qid": "1292", "query": "Diabetes risks show no association with HNF4A mutations.", "type": "syntactic", "jaccard": 0.8571}
 {"qid": "1298", "query": "Patients admitted to hospital who are immobile because of acute stroke and wearing GCS of thigh length did not experience a decrease in deep vein thrombosis.", "type": "syntactic", "jaccard": 0.65}
-{"qid": "1303", "query": "Fast-twitch muscle is unaffected by tirasemtiv.", "type": "syntactic", "jaccard": 0.5714}
 {"qid": "1316", "query": "Transferred umbilical cord blood T cells adopt a memory-like characteristic in recipients.", "type": "lexical", "jaccard": 0.3846}
 {"qid": "1316", "query": "In recipients, transferred UCB T cells develop a memory-like phenotype.", "type": "syntactic", "jaccard": 0.7778}
 {"qid": "1316", "query": "Recipients of transferred umbilical cord blood T cells develop a memory-like state.", "type": "both", "jaccard": 0.3846}
 {"qid": "1319", "query": "Within the host animal, transplanted human glial cells can become specialized.", "type": "syntactic", "jaccard": 0.7}
-{"qid": "1320", "query": "Host animals' neurons fail to form a neural network with transplanted human glial progenitor cells.", "type": "syntactic", "jaccard": 0.7143}
 {"qid": "1332", "query": "IL-6 and IL-10 are inhibited by the pro-inflammatory cytokines TNF-alpha and IL-1.", "type": "syntactic", "jaccard": 0.6}
 {"qid": "1335", "query": "UCB T cells preserve high T cell receptor diversity following transplantation.", "type": "lexical", "jaccard": 0.4167}
 {"qid": "1335", "query": "After transplantation, high TCR diversity is maintained by UCB T cells.", "type": "syntactic", "jaccard": 0.7778}
@@ -633,19 +568,14 @@
 {"qid": "1339", "query": "The utilization of ultrasound during needle insertion attempts leads to a substantial increase in the total number of traumatic procedures.", "type": "both", "jaccard": 0.375}
 {"qid": "1344", "query": "Activation of the p53 pathway and associated molecular processes leads to cancer resistance and is characterized by a substantially reduced lifespan, featuring senescent cells and accelerated organismal aging.", "type": "lexical", "jaccard": 0.3929}
 {"qid": "1344", "query": "Cancer resistance and a significantly shortened lifespan, marked by senescent cells and accelerated organismal aging, result from the up-regulation of the p53 pathway and related molecular events.", "type": "syntactic", "jaccard": 0.8571}
-{"qid": "1344", "query": "The up-regulation of the p53 pathway and associated molecular phenomena is responsible for cancer resistance and is characterized by an organismal aging process that is significantly accelerated and by the presence of cells that have become senescent.", "type": "both", "jaccard": 0.4815}
 {"qid": "1352", "query": "West Nile virus infection triggers the upregulation of mosGCTL-1.", "type": "syntactic", "jaccard": 0.7}
 {"qid": "1359", "query": "Compared to combination nicotine replacement therapies with varenicline or bupropion, varenicline monotherapy is more effective after 12 weeks of treatment.", "type": "syntactic", "jaccard": 1.0}
 {"qid": "1362", "query": "Vessels called venules possess a greater lumen diameter than those referred to as arterioles.", "type": "lexical", "jaccard": 0.4}
 {"qid": "1362", "query": "Arterioles have a smaller lumen diameter than venules.", "type": "syntactic", "jaccard": 0.6667}
-{"qid": "1363", "query": "Venules possess a thinner or non-existent smooth lining relative to arterioles.", "type": "lexical", "jaccard": 0.3333}
 {"qid": "1363", "query": "Compared to arterioles, venules have a thinner or absent smooth layer.", "type": "syntactic", "jaccard": 1.0}
-{"qid": "1363", "query": "In comparison to arterioles, venules exhibit a less substantial or non-existent smooth layer.", "type": "both", "jaccard": 0.3077}
 {"qid": "1368", "query": "Vitamin D insufficiency impacts the duration of childbirth.", "type": "lexical", "jaccard": 0.1111}
 {"qid": "1368", "query": "The term of delivery is affected by a deficiency in vitamin D.", "type": "syntactic", "jaccard": 0.6667}
 {"qid": "1368", "query": "A deficiency in vitamin D impacts the duration of childbirth.", "type": "both", "jaccard": 0.25}
-{"qid": "1370", "query": "A lack of vitamin D is not associated with birth weight.", "type": "lexical", "jaccard": 0.375}
-{"qid": "1370", "query": "Birth weight is not associated with a deficiency of vitamin D.", "type": "syntactic", "jaccard": 0.5714}
 {"qid": "1379", "query": "Females with a greater birth weight are more prone to developing breast cancer at a later stage in life.", "type": "lexical", "jaccard": 0.4375}
 {"qid": "1379", "query": "Later in life, females with a higher birth weight are more likely to develop breast cancer.", "type": "syntactic", "jaccard": 0.8333}
 {"qid": "1379", "query": "Females with a greater birth weight are more susceptible to developing breast cancer at a later point in their lives.", "type": "both", "jaccard": 0.3529}

@@ -1,5 +1,5 @@
 type,generated,failed_parse,failed_duplicate,failed_jaccard,failed_nli,final
-lexical,300,0,0,121,,179
-syntactic,300,0,0,0,,300
-both,300,0,0,118,,182
-all,900,0,0,239,,661
+lexical,300,0,0,121,22,157
+syntactic,300,0,0,0,26,274
+both,300,0,0,118,22,160
+all,900,0,0,239,70,591
