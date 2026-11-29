@@ -1,22 +1,23 @@
 """Human check of the NLI meaning filter (Person 3, phase 3).
 
     python scripts/human_check.py make     # writes the 100-item sheet + hidden key (seed 42)
-    python scripts/human_check.py score    # after two people fill in the sheet
+    python scripts/human_check.py score    # after the sheet is labeled
 
 The sheet (data/human_check/sheet.csv) mixes Attack 1 and Attack 2 items in random order and does not
-say which attack, edit type or NLI verdict each item has, so the labels are blind. Each annotator
-answers one question per item: does the edited query mean the same as the original claim (yes / no)?
+say which attack, edit type or NLI verdict each item has, so the labels are blind. One annotator
+answers one question per item in the `label` column: does the edited query mean the same as the original claim (yes / no)?
 See data/human_check/labeling_guide.md. The verdicts live in data/human_check/key.csv.
 
-The proposal asks for about 50 samples per attack, two annotators, agreement reported. The sample is
+The proposal asked for about 50 samples per attack labeled by two annotators. We used one annotator, so
+agreement is reported between the annotator and the NLI filter, not between two people. The sample is
 stratified so both NLI outcomes appear, which is needed to measure NLI vs. human agreement:
     Attack 1: 35 that passed NLI, 15 that failed
     Attack 2: 35 that passed NLI (kept), 15 that NLI dropped as "same meaning"
 
 score writes results/human_check.csv with:
-    Cohen's kappa between the two annotators (the main number for the report)
-    each annotator's kappa and accuracy against the NLI verdict
-    for items NLI kept: % both annotators judged valid (A1: same meaning; A2: changed meaning)
+    Cohen's kappa and accuracy between the annotator and the NLI verdict
+    for items NLI kept: % the annotator judged valid (A1: same meaning; A2: changed meaning)
+    for items NLI dropped: % the annotator agreed they should be dropped
 """
 import argparse
 import csv
@@ -63,9 +64,9 @@ def make(force):
     DIR.mkdir(parents=True, exist_ok=True)
     with open(SHEET, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["item", "original", "edited", "annotator_1", "annotator_2", "notes"])
+        w.writerow(["item", "original", "edited", "label", "notes"])
         for i, it in enumerate(items, 1):
-            w.writerow([i, it["original"], it["edited"], "", "", ""])
+            w.writerow([i, it["original"], it["edited"], "", ""])
     with open(KEY, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["item", "attack", "qid", "type", "nli_pass"])
         w.writeheader()
@@ -85,50 +86,47 @@ def kappa(a, b):
     return 1.0 if pe == 1 else (po - pe) / (1 - pe)
 
 
-def parse(v, item, who):
+def parse(v, item):
     v = v.strip().lower()
     if v in YES:
         return True
     if v in NO:
         return False
-    sys.exit(f"item {item}: {who} is {v!r}; use yes or no")
+    sys.exit(f"item {item}: label is {v!r}; use yes or no")
 
 
 def score():
     sheet = {r["item"]: r for r in csv.DictReader(open(SHEET, encoding="utf-8"))}
     key = {r["item"]: r for r in csv.DictReader(open(KEY, encoding="utf-8"))}
+    missing = [i for i in key if not sheet[i]["label"].strip()]
+    if missing:
+        sys.exit(f"{len(missing)} items are not labeled yet (first: item {missing[0]})")
     rows = []
     for i, k in key.items():
-        s = sheet[i]
-        if not s["annotator_1"].strip() or not s["annotator_2"].strip():
-            sys.exit(f"item {i} is not labeled by both annotators yet")
-        same1, same2 = parse(s["annotator_1"], i, "annotator_1"), parse(s["annotator_2"], i, "annotator_2")
+        same = parse(sheet[i]["label"], i)
+        a1 = k["attack"] == "attack1"
+        passed = k["nli_pass"] == "True"
         # NLI verdict as "same meaning": A1 passes when same; A2 passes when the meaning changed
-        nli_same = (k["nli_pass"] == "True") == (k["attack"] == "attack1")
-        rows.append({"attack": k["attack"], "nli_pass": k["nli_pass"] == "True",
-                     "a1": same1, "a2": same2, "nli": nli_same})
+        rows.append({"attack": k["attack"], "nli_pass": passed, "human": same, "nli": passed == a1,
+                     # human says the edit does its job (A1: same meaning, A2: changed meaning)
+                     "human_valid": same if a1 else not same})
+
+    def pct(xs):
+        return round(sum(xs) / len(xs), 4) if xs else ""
 
     out = []
-
-    def add(group, sub):
-        valid = lambda r, x: x if r["attack"] == "attack1" else not x  # human says the edit does its job
+    for group in ["all", "attack1", "attack2"]:
+        sub = [r for r in rows if group == "all" or r["attack"] == group]
         kept = [r for r in sub if r["nli_pass"]]
+        dropped = [r for r in sub if not r["nli_pass"]]
         out.append({
             "group": group, "n": len(sub),
-            "raw_agreement": round(sum(r["a1"] == r["a2"] for r in sub) / len(sub), 4),
-            "kappa_annotators": round(kappa([r["a1"] for r in sub], [r["a2"] for r in sub]), 4),
-            "kappa_ann1_vs_nli": round(kappa([r["a1"] for r in sub], [r["nli"] for r in sub]), 4),
-            "kappa_ann2_vs_nli": round(kappa([r["a2"] for r in sub], [r["nli"] for r in sub]), 4),
-            "acc_ann1_vs_nli": round(sum(r["a1"] == r["nli"] for r in sub) / len(sub), 4),
-            "acc_ann2_vs_nli": round(sum(r["a2"] == r["nli"] for r in sub) / len(sub), 4),
-            "n_nli_kept": len(kept),
-            "nli_kept_valid_both": round(sum(valid(r, r["a1"]) and valid(r, r["a2"]) for r in kept)
-                                         / len(kept), 4) if kept else "",
+            "kappa_human_vs_nli": round(kappa([r["human"] for r in sub], [r["nli"] for r in sub]), 4),
+            "accuracy_human_vs_nli": pct([r["human"] == r["nli"] for r in sub]),
+            "n_nli_kept": len(kept), "nli_kept_judged_valid": pct([r["human_valid"] for r in kept]),
+            "n_nli_dropped": len(dropped),
+            "nli_dropped_judged_invalid": pct([not r["human_valid"] for r in dropped]),
         })
-
-    add("all", rows)
-    for a in ["attack1", "attack2"]:
-        add(a, [r for r in rows if r["attack"] == a])
     with open(RESULTS / "human_check.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]))
         w.writeheader()

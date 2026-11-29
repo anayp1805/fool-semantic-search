@@ -1,11 +1,11 @@
 # Human check: labeling guide
 
 You will see 100 pairs (about 50 from each attack, mixed together): an **original** SciFact claim and an **edited** version of it.
-For each pair, answer one question in your own column of `sheet.csv` (`annotator_1` or `annotator_2`):
+For each pair, answer one question in the `label` column of `sheet.csv`:
 
 > **Does the edited query make the same claim as the original?** Answer `yes` or `no`.
 
-Label on your own. Do not look at `key.csv` or at the other annotator's column until both of you are done.
+Do not open `key.csv` until you are done: it shows which attack each item comes from and what NLI decided.
 
 ## Answer `yes` (same claim) when
 - Words are swapped for synonyms or near-synonyms ("show" -> "exhibit", "rise" -> "increase").
@@ -26,9 +26,8 @@ Label on your own. Do not look at `key.csv` or at the other annotator's column u
 - Judge the **claim**, not whether it is true. Many SciFact claims are false on purpose.
 - Use domain knowledge you have, but if a substitution is about a term you don't know, look it up quickly.
   If you still can't tell, answer `no` and write a note.
-- Use the `notes` column for anything borderline. Notes help when we discuss disagreements, but do **not**
-  change your label after discussing: kappa is computed on the independent first-pass labels.
+- Use the `notes` column for anything borderline. Keep your first-pass label: agreement with NLI is computed on it.
 
-## When both columns are filled
+## When every row has a label
     python scripts/human_check.py score
-This writes `results/human_check.csv` (Cohen's kappa between annotators, and agreement with the NLI filter).
+This writes `results/human_check.csv` (Cohen's kappa and accuracy between your labels and the NLI filter).
