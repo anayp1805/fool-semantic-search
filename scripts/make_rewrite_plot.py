@@ -51,7 +51,7 @@ def main():
     if not any(r["condition"] == "rewrite_attack1" for r in rows):
         print("skip: no rewrite_attack1 results")
         return
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 4))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(14, 4.4))
     bars(a, systems, [
         ("No rewriting", [get("attack1", s, "all", "ndcg@10_drop", "drop_ci_low", "drop_ci_high") for s in systems]),
         ("With rewriting", [get("rewrite_attack1", s, "all", "ndcg@10_drop_same_pipeline", "drop_sp_ci_low", "drop_sp_ci_high") for s in systems]),
