@@ -5,3 +5,5 @@ e5-base-v2,sentence-transformers,0.7194,0.9627,0.684,2
 bge-small,sentence-transformers,0.7127,0.9417,0.6822,2
 bge-base,sentence-transformers,0.7404,0.9667,0.7034,3
 bge-large,sentence-transformers,0.7463,0.9483,0.7124,5
+splade++,sentence-transformers,0.7024,0.932,0.6699,2729
+colbertv2,pylate-exhaustive,0.6959,0.9287,0.6682,4101
