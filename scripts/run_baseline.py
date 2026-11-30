@@ -32,6 +32,7 @@ def main():
 
     RUNS.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     rows = []
     for name in args.systems:
         t = time.time()
@@ -44,7 +45,7 @@ def main():
                      "ndcg@10": round(s["ndcg@10"], 4), "recall@100": round(s["recall@100"], 4),
                      "mrr@10": round(s["mrr@10"], 4), "seconds": round(time.time() - t)})
         print(rows[-1], flush=True)
-        with open(RESULTS / "baseline.csv", "w", newline="") as f:  # rewritten each time: partial results survive
+        with open(args.output, "w", newline="", encoding="utf-8") as f:  # rewritten each time: partial results survive
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader()
             w.writerows(rows)

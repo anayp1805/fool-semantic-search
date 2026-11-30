@@ -325,4 +325,8 @@ def get_system(name, corpus, bm25_backend="auto"):
         return SpladeSystem(corpus)
     if name == "colbertv2":
         return ColBERTSystem(corpus)
+    if name in ("hybrid", "rrf"):
+        from .hybrid import HybridSystem
+        mode = "weighted" if name == "hybrid" else "rrf"
+        return HybridSystem(corpus, mode=mode)
     return DenseSystem(name, corpus)
